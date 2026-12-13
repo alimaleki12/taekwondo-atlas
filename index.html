@@ -1,1 +1,1730 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c1121f">
+<title>باشگاه تکواندو | دوژانگ</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root { --red: #c1121f; --red-dark: #780000; --red-light: #e63946; --gold: #ca8a04; --gold-light: #facc15; --ink: #0f0f10; --paper: #faf7f0; --paper-2: #f1ece1; --muted: #78716c; --line: #e7e1d5; --green: #16a34a; }
+  html.dark { --ink: #faf7f0; --paper: #0f0f10; --paper-2: #1c1b1a; --muted: #a8a29e; --line: #2a2827; }
+  * { font-family: 'Vazirmatn', sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--paper); color: var(--ink); transition: background .25s, color .25s; min-height: 100vh; }
+  ::-webkit-scrollbar { display: none; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+  html.dark .card { background: var(--paper-2); }
+  .card-elevated { background: var(--paper-2); border-radius: 16px; }
+  html.dark .card-elevated { background: #242322; }
+  .btn-primary { background: var(--red); color: white; padding: 14px 22px; border-radius: 12px; font-weight: 800; font-size: 14px; transition: all .15s; box-shadow: 0 2px 0 var(--red-dark), 0 4px 12px rgba(193,18,31,.25); }
+  .btn-primary:hover { background: var(--red-light); }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 0 0 var(--red-dark); }
+  .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; transition: all .15s; }
+  .btn-ghost:hover { border-color: var(--ink); }
+  .btn-danger { background: transparent; color: var(--red); border: 1.5px solid var(--red); padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 13px; transition: all .15s; }
+  .btn-danger:hover { background: var(--red); color: white; }
+  .field { width: 100%; background: var(--paper-2); border: 1.5px solid var(--line); padding: 12px 14px; border-radius: 12px; color: var(--ink); outline: none; font-size: .9rem; font-weight: 500; transition: all .15s; }
+  html.dark .field { background: #242322; }
+  .field::placeholder { color: var(--muted); font-weight: 400; font-size: .8rem; }
+  .field:focus { border-color: var(--red); background: var(--paper); box-shadow: 0 0 0 4px rgba(193,18,31,.1); }
+  html.dark .field:focus { background: #1c1b1a; }
+  .form-label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; padding-right: 4px; }
+  .form-label .req { color: var(--red); }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(15,15,16,.6); z-index: 50; align-items: flex-end; justify-content: center; backdrop-filter: blur(6px); }
+  .modal.active { display: flex; }
+  .modal-content { background: var(--paper); border-top: 3px solid var(--red); width: 100%; max-width: 540px; border-radius: 20px 20px 0 0; padding: 24px; transform: translateY(100%); transition: transform .28s cubic-bezier(.4,0,.2,1); max-height: 92vh; overflow-y: auto; }
+  html.dark .modal-content { background: var(--paper-2); }
+  .modal.active .modal-content { transform: translateY(0); }
+  .app-header { background: linear-gradient(135deg, #0f0f10 0%, #1a1a1c 100%); position: relative; overflow: hidden; }
+  .app-header::before { content: ''; position: absolute; top: -60px; left: -60px; width: 200px; height: 200px; background: radial-gradient(circle, var(--red) 0%, transparent 70%); opacity: 0.35; border-radius: 50%; }
+  .app-header::after { content: ''; position: absolute; bottom: -80px; right: -40px; width: 180px; height: 180px; background: radial-gradient(circle, var(--gold) 0%, transparent 70%); opacity: 0.15; border-radius: 50%; }
+  .app-header > * { position: relative; z-index: 1; }
+  .belt-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .02em; border: 1.5px solid transparent; white-space: nowrap; }
+  .belt-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 8px; border-radius: 10px; color: var(--muted); font-size: 9px; font-weight: 700; transition: all .15s; position: relative; min-width: 0; flex: 1; }
+  .nav-item i { font-size: 15px; }
+  .nav-item.active { color: var(--red); }
+  html.dark .nav-item.active { color: #ff4d5a; }
+  .nav-badge { position: absolute; top: 2px; left: 50%; transform: translateX(10px); background: var(--red); color: white; font-size: 8px; font-weight: 900; min-width: 14px; height: 14px; border-radius: 7px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+  .stat-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .fab { width: 56px; height: 56px; border-radius: 16px; background: var(--red); color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 0 var(--red-dark), 0 8px 24px rgba(193,18,31,.4); transition: all .15s; }
+  .fab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+  .belt-ring-track { stroke: var(--line); fill: none; }
+  .belt-ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1); filter: drop-shadow(0 0 6px currentColor); }
+  .club-badge { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(193,18,31,.4), inset 0 1px 0 rgba(255,255,255,.2); border: 2px solid rgba(255,255,255,.15); position: relative; }
+  .club-badge::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.25); }
+  .att-btn { flex: 1; padding: 9px 0; font-size: 11px; font-weight: 800; border-radius: 9px; transition: all .15s; border: 1.5px solid transparent; background: transparent; color: var(--muted); }
+  .att-btn:hover { color: var(--ink); }
+  .att-btn.hadir.active { background: #16a34a; color: white; }
+  .att-btn.ghayeb.active { background: var(--red); color: white; }
+  .att-btn.morakhkhas.active { background: var(--gold); color: white; }
+  .status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 9px; font-weight: 800; }
+  .status-active { background: rgba(22,163,74,.12); color: #16a34a; }
+  .status-frozen { background: rgba(202,138,4,.12); color: var(--gold); }
+  .status-left { background: rgba(120,113,108,.12); color: var(--muted); }
+  .announce-card { background: linear-gradient(135deg, rgba(193,18,31,.08), rgba(202,138,4,.08)); border-right: 3px solid var(--red); }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse-green 2s infinite; }
+  @keyframes pulse-green { 0%,100% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  .medal { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 9px; font-weight: 800; }
+  .medal-gold { background: rgba(234,179,8,.15); color: #ca8a04; }
+  .medal-silver { background: rgba(156,163,175,.15); color: #6b7280; }
+  .medal-bronze { background: rgba(180,83,9,.15); color: #b45309; }
+  .medal-none { background: rgba(120,113,108,.1); color: var(--muted); }
+  .club-toggle-btn { flex: 1; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,.5); transition: all .15s; background: transparent; border: none; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .club-toggle-btn.active { background: var(--red); color: white; box-shadow: 0 2px 8px rgba(193,18,31,.4); }
+  .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 14px; font-size: 13px; line-height: 1.4; word-wrap: break-word; }
+  .chat-me { background: var(--red); color: white; border-bottom-right-radius: 4px; }
+  .chat-other { background: var(--paper-2); color: var(--ink); border-bottom-left-radius: 4px; }
+  html.dark .chat-other { background: #242322; }
+  .chat-time { font-size: 9px; opacity: .75; margin-top: 4px; }
+  .chat-conv:hover { background: var(--paper-2); }
+  html.dark .chat-conv:hover { background: #242322; }
+  .chat-unread { background: rgba(193,18,31,.08); }
+  .chat-unread .chat-conv-name { font-weight: 900; }
+  .unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .guide-tab { flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,.5); background: transparent; border: none; cursor: pointer; transition: all .15s; }
+  .guide-tab.active { background: rgba(255,255,255,.12); color: white; }
+  .guide-step { display: flex; gap: 8px; padding: 6px 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.75); }
+  .guide-step-num { width: 20px; height: 20px; border-radius: 50%; background: rgba(193,18,31,.3); color: #ff6b73; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+</style>
+<script>
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+</script>
+</head>
+<body class="antialiased">
+
+<div id="loadingScreen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center" style="background:var(--paper)">
+  <div class="club-badge" style="width:72px;height:72px"><span style="font-size:32px">🥋</span></div>
+  <div class="mt-5 text-sm font-bold" style="color:var(--muted)">در حال بارگذاری...</div>
+</div>
+
+<div id="loginScreen" class="min-h-screen flex items-center justify-center p-4" style="background:linear-gradient(160deg, #0f0f10 0%, #1a1a1c 50%, #2a1012 100%)">
+  <div class="w-full max-w-4xl grid md:grid-cols-2 gap-6 items-start">
+    <div class="w-full max-w-sm mx-auto">
+      <div class="text-center mb-6">
+        <div class="club-badge mx-auto mb-3" style="width:64px;height:64px"><span style="font-size:28px">🥋</span></div>
+        <h1 class="text-2xl font-black text-white tracking-tight mb-1">باشگاه تکواندو</h1>
+        <div class="flex items-center justify-center gap-2">
+          <div class="w-6 h-px bg-white/30"></div>
+          <p class="text-[9px] font-bold tracking-[0.3em] text-white/50 uppercase">DOJANG OS · CLOUD</p>
+          <div class="w-6 h-px bg-white/30"></div>
+        </div>
+      </div>
+      <div class="rounded-3xl p-5" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(20px)">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl mb-4" style="background:rgba(0,0,0,.4)">
+          <button onclick="setLoginMode('teacher')" id="tabTeacher" class="py-2 rounded-lg text-xs font-bold transition-all" style="background:var(--red);color:white">استاد</button>
+          <button onclick="setLoginMode('student')" id="tabStudent" class="py-2 rounded-lg text-xs font-bold transition-all" style="color:rgba(255,255,255,.5)">هنرجو</button>
+        </div>
+
+        <div id="teacherLoginForm" class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">شماره موبایل استاد</label>
+            <input id="loginPhone" type="tel" placeholder="09123456789" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none num" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور</label>
+            <input id="loginPassword" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <button onclick="teacherLogin()" id="teacherLoginBtn" class="btn-primary w-full mt-1">ورود به پنل</button>
+          <p class="text-center text-[11px] text-white/50">اولین بار استاد هستید؟ <button onclick="showSignupForm()" class="font-bold text-white/80 underline">ثبت‌نام</button></p>
+        </div>
+
+        <div id="teacherSignupForm" class="hidden space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">شماره موبایل (نام کاربری)</label>
+            <input id="signupPhone" type="tel" placeholder="09123456789" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none num" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور (حداقل ۶ کاراکتر)</label>
+            <input id="signupPassword" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">تکرار رمز</label>
+            <input id="signupPassword2" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <button onclick="teacherSignup()" id="teacherSignupBtn" class="btn-primary w-full mt-1">ثبت‌نام استاد</button>
+          <p class="text-center text-[11px] text-white/50">قبلاً ثبت‌نام کردید؟ <button onclick="showLoginForm()" class="font-bold text-white/80 underline">ورود</button></p>
+        </div>
+
+        <div id="studentLoginForm" class="hidden space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">کد ملی</label>
+            <input id="studentNationalId" type="text" placeholder="0012345678" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none num" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور</label>
+            <input id="studentPassword" type="password" placeholder="از استاد بگیرید" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+          </div>
+          <button onclick="studentLogin()" id="studentLoginBtn" class="btn-primary w-full mt-1">ورود هنرجو</button>
+        </div>
+
+        <p id="loginError" class="text-xs mt-3 text-center font-bold" style="color:#ff6b73"></p>
+      </div>
+      <p class="text-center text-[10px] text-white/30 mt-4 font-medium">نسخه ابری — داده‌ها روی Supabase ذخیره می‌شود</p>
+    </div>
+    <div class="rounded-3xl p-5" style="background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(20px)">
+      <div class="flex items-center gap-2 mb-3">
+        <i class="fa-solid fa-circle-question text-sm" style="color:#ff6b73"></i>
+        <h2 class="text-sm font-black text-white">راهنمای استفاده</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl mb-4" style="background:rgba(0,0,0,.4)">
+        <button onclick="setGuideTab('teacher')" id="guideTeacherTab" class="guide-tab active">استاد</button>
+        <button onclick="setGuideTab('student')" id="guideStudentTab" class="guide-tab">هنرجو</button>
+      </div>
+      <div id="guideTeacherContent">
+        <div class="guide-step"><span class="guide-step-num">۱</span><span>اولین بار <b class="text-white">ثبت‌نام</b> کنید، بعد با <b class="text-white">شماره موبایل</b> وارد شوید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۲</span><span>باشگاه رو از بالای صفحه انتخاب کنید: <b class="text-white">اطلس</b> یا <b class="text-white">حسن‌آباد</b></span></div>
+        <div class="guide-step"><span class="guide-step-num">۳</span><span>از تب <b class="text-white">هنرجوها</b> هنرجوی جدید اضافه کنید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۴</span><span>حضور و غیاب رو از تب <b class="text-white">حضور</b> ثبت کنید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۵</span><span>پرداخت‌ها رو از تب <b class="text-white">شهریه</b> مدیریت کنید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۶</span><span>با هنرجوها از تب <b class="text-white">پیام‌ها</b> چت کنید (واقعی و همزمان)</span></div>
+        <div class="guide-step"><span class="guide-step-num">۷</span><span>اطلاعیه رو از دکمه <b class="text-white">اطلاع‌رسانی</b> بالای صفحه بفرستید</span></div>
+      </div>
+      <div id="guideStudentContent" class="hidden">
+        <div class="guide-step"><span class="guide-step-num">۱</span><span>با <b class="text-white">کد ملی</b> و رمز عبور (از استاد بگیرید) وارد شوید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۲</span><span>مسیر پیشرفت و کمربندتون رو ببینید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۳</span><span>یادداشت استاد رو بخونید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۴</span><span>با استاد از کارت <b class="text-white">پیام با استاد</b> چت کنید (همزمان)</span></div>
+        <div class="guide-step"><span class="guide-step-num">۵</span><span>غیبت‌ها، بدهی، مسابقات و مدال‌هاتون رو چک کنید</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREEN - SAME AS BEFORE, KEEP ALL HTML FROM PREVIOUS VERSION -->
+<div id="appScreen" class="hidden min-h-[100dvh] flex flex-col pb-24">
+  <header class="app-header px-4 pt-4 pb-3">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex justify-between items-start gap-2 mb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="club-badge shrink-0" style="width:44px;height:44px"><span style="font-size:20px">🥋</span></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5"><span class="pulse-dot"></span><span class="text-[9px] font-bold text-white/50 tracking-widest uppercase">آنلاین</span></div>
+            <h1 id="headerTitle" class="text-base font-black text-white truncate">داشبورد</h1>
+          </div>
+        </div>
+        <div class="flex gap-1 shrink-0 items-center">
+          <button onclick="openModal('addAnnouncementModal')" class="flex items-center gap-1 h-8 px-2 rounded-lg text-[10px] font-bold" style="background:rgba(255,255,255,.1); color:white"><i class="fa-solid fa-bullhorn text-[10px]"></i><span>اطلاع‌رسانی</span></button>
+          <button onclick="openSettingsModal()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(255,255,255,.08); color:rgba(255,255,255,.7)"><i class="fa-solid fa-gear text-xs"></i></button>
+          <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(255,255,255,.08); color:rgba(255,255,255,.7)"><i class="fa-solid fa-moon dark:hidden text-xs"></i><i class="fa-solid fa-sun hidden dark:block text-xs"></i></button>
+          <button onclick="logout()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(193,18,31,.2); color:#ff6b73"><i class="fa-solid fa-power-off text-xs"></i></button>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 p-1 rounded-xl mb-3" style="background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.08)">
+        <button onclick="setClub('atlas')" id="clubAtlas" class="club-toggle-btn">🏢 تکواندو اطلس</button>
+        <button onclick="setClub('hasanabad')" id="clubHasanabad" class="club-toggle-btn">🏢 حسن آباد یاسوکند</button>
+      </div>
+      <div class="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5" style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08)">
+        <div id="liveShamsiDisplay" class="text-[10px] font-bold text-white/80" dir="rtl"></div>
+        <div class="w-px h-3 bg-white/20"></div>
+        <div id="liveGregorianDisplay" class="text-[10px] font-medium text-white/40" dir="ltr"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 pt-3">
+    <div class="max-w-4xl mx-auto">
+      <section id="tab-dashboard" class="tab-content space-y-3">
+        <div id="announcementsBox"></div>
+        <div id="birthdaysBox"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card p-4">
+            <div class="flex items-start justify-between mb-3"><div class="stat-icon" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-users"></i></div><span class="text-[9px] font-bold uppercase tracking-widest" style="color:var(--muted)">فعال</span></div>
+            <div id="statTotalStudents" class="text-3xl font-black num">0</div>
+            <div class="text-[11px] font-semibold mt-1" style="color:var(--muted)">هنرجوی این باشگاه</div>
+          </div>
+          <div class="card p-4">
+            <div class="flex items-start justify-between mb-3"><div class="stat-icon" style="background:rgba(202,138,4,.1); color:var(--gold)"><i class="fa-solid fa-coins"></i></div><span class="text-[9px] font-bold uppercase tracking-widest" style="color:var(--muted)">این ماه</span></div>
+            <div id="statMonthlyIncome" class="text-xl font-black num" style="color:var(--gold)" dir="ltr">0</div>
+            <div class="text-[11px] font-semibold mt-1" style="color:var(--muted)">تومان دریافتی</div>
+          </div>
+        </div>
+        <div class="card p-4">
+          <div class="flex items-baseline justify-between mb-4"><div><h2 class="font-black text-sm">حضور ۷ روز گذشته</h2><p class="text-[10px] mt-0.5" style="color:var(--muted)">نسبت حاضرین به کل هنرجوها</p></div><span class="belt-pill" style="background:rgba(34,197,94,.1); color:#16a34a; border-color:rgba(34,197,94,.2)">LIVE</span></div>
+          <div class="flex justify-between items-end h-32 gap-1.5" id="attendanceChart"></div>
+        </div>
+        <div class="card p-4">
+          <div class="flex items-baseline justify-between mb-4"><div><h2 class="font-black text-sm">درآمد شش‌ماهه</h2><p class="text-[10px] mt-0.5" style="color:var(--muted)">بر اساس ماه شمسی</p></div><span class="belt-pill" style="background:rgba(202,138,4,.1); color:var(--gold); border-color:rgba(202,138,4,.2)">تومان</span></div>
+          <div class="flex justify-between items-end h-32 gap-1.5" id="incomeChart"></div>
+        </div>
+        <div class="card p-4">
+          <div class="flex items-baseline justify-between mb-3"><h2 class="font-black text-sm">آخرین پرداخت‌ها</h2><i class="fa-solid fa-chevron-left text-[10px]" style="color:var(--muted)"></i></div>
+          <div id="recentPaymentsList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <section id="tab-students" class="tab-content hidden space-y-3">
+        <div class="flex gap-2">
+          <div class="relative flex-1"><i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-xs" style="color:var(--muted)"></i><input type="text" id="searchStudent" onkeyup="renderStudents()" placeholder="جستجو نام/کد ملی/تلفن..." class="field pr-11"></div>
+          <select id="filterClass" onchange="renderStudents()" class="field" style="width:auto;min-width:110px;font-size:12px">
+            <option value="all">همه گروه‌ها</option><option value="child">کودک</option><option value="teen">نوجوان</option><option value="adult">بزرگسال</option><option value="team">تیم مسابقه</option>
+          </select>
+        </div>
+        <div id="studentsList" class="space-y-2"></div>
+      </section>
+
+      <section id="tab-attendance" class="tab-content hidden space-y-3">
+        <div class="card p-3">
+          <div class="flex justify-between items-center gap-2">
+            <button onclick="changeDay(-1)" class="btn-ghost px-3 py-2 text-xs flex items-center gap-1"><i class="fa-solid fa-chevron-right text-[9px]"></i> قبل</button>
+            <div class="text-center flex-1"><div id="currentDateDisplay" class="font-black text-base num" dir="ltr"></div><div id="currentDayDisplay" class="text-[10px] font-bold mt-0.5" style="color:var(--red)"></div></div>
+            <button onclick="changeDay(1)" class="btn-ghost px-3 py-2 text-xs flex items-center gap-1">بعد <i class="fa-solid fa-chevron-left text-[9px]"></i></button>
+          </div>
+        </div>
+        <button onclick="markAllPresent()" class="btn-primary w-full text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-check-double"></i> ثبت همه به عنوان حاضر</button>
+        <div class="relative"><i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-xs" style="color:var(--muted)"></i><input type="text" id="searchAttendance" onkeyup="renderAttendance()" placeholder="جستجوی هنرجو..." class="field pr-11"></div>
+        <div id="attendanceList" class="space-y-2"></div>
+      </section>
+
+      <section id="tab-payments" class="tab-content hidden space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="card p-4"><div class="stat-icon mb-2" style="background:rgba(22,163,74,.1); color:#16a34a"><i class="fa-solid fa-arrow-trend-up"></i></div><div class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted)">دریافتی</div><div id="totalIncome" class="text-base font-black num mt-0.5" style="color:#16a34a">0</div></div>
+          <div class="card p-4"><div class="stat-icon mb-2" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted)">معوقات</div><div id="totalDebt" class="text-base font-black num mt-0.5" style="color:var(--red)">0</div></div>
+        </div>
+        <select id="paymentFilter" onchange="renderPayments()" class="field text-sm"><option value="all">همه پرداخت‌ها</option><option value="unpaid">فقط معوقات</option><option value="paid">پرداخت‌شده‌ها</option></select>
+        <div id="paymentsList" class="space-y-2"></div>
+      </section>
+
+      <section id="tab-messages" class="tab-content hidden">
+        <div id="conversationListView">
+          <div class="card p-3 mb-3"><div class="text-xs font-bold" style="color:var(--muted)"><i class="fa-solid fa-comments ml-1"></i> مکالمات با هنرجوها</div></div>
+          <div id="conversationList" class="space-y-2"></div>
+        </div>
+        <div id="chatView" class="hidden">
+          <div class="card flex flex-col" style="height:calc(100dvh - 260px)">
+            <div class="flex items-center gap-2 p-3" style="border-bottom:1px solid var(--line)">
+              <button onclick="closeChatView()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-arrow-right text-xs"></i></button>
+              <img id="chatAvatar" class="w-9 h-9 rounded-full object-cover" style="border:1.5px solid var(--line)">
+              <div class="min-w-0 flex-1"><div id="chatName" class="font-black text-sm truncate">—</div><div id="chatBelt" class="text-[10px]" style="color:var(--muted)">—</div></div>
+            </div>
+            <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+            <form class="p-2 flex gap-2" style="border-top:1px solid var(--line)" onsubmit="sendMessage(event)"><input id="chatInput" class="field text-sm" placeholder="پیام خود را بنویسید..." autocomplete="off"><button type="submit" class="btn-primary px-4"><i class="fa-solid fa-paper-plane text-sm"></i></button></form>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-competitions" class="tab-content hidden space-y-3">
+        <button onclick="openAddCompetition()" class="btn-primary w-full flex items-center justify-center gap-2"><i class="fa-solid fa-trophy"></i> ثبت مسابقه جدید</button>
+        <div id="competitionsList" class="space-y-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <button id="fabBtn" onclick="openFabAction()" class="fab fixed bottom-24 left-4 z-20"><i class="fa-solid fa-plus"></i></button>
+  <nav class="fixed bottom-3 left-3 right-3 z-20">
+    <div class="rounded-2xl px-1 py-1.5 flex justify-around items-center max-w-md mx-auto" style="background:var(--paper-2); border:1px solid var(--line); box-shadow:0 -4px 20px rgba(0,0,0,.06)">
+      <button onclick="showTab('dashboard')" class="nav-item active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i><span>داشبورد</span></button>
+      <button onclick="showTab('students')" class="nav-item" data-tab="students"><i class="fa-solid fa-users"></i><span>هنرجو</span></button>
+      <button onclick="showTab('attendance')" class="nav-item" data-tab="attendance"><i class="fa-solid fa-clipboard-check"></i><span>حضور</span></button>
+      <button onclick="showTab('payments')" class="nav-item" data-tab="payments"><i class="fa-solid fa-wallet"></i><span>شهریه</span></button>
+      <button onclick="showTab('messages')" class="nav-item" data-tab="messages"><i class="fa-solid fa-comments"></i><span>پیام</span><span id="messagesBadge" class="nav-badge" style="display:none"></span></button>
+      <button onclick="showTab('competitions')" class="nav-item" data-tab="competitions"><i class="fa-solid fa-trophy"></i><span>مسابقه</span></button>
+    </div>
+  </nav>
+</div>
+
+<!-- STUDENT DASHBOARD - KEEP HTML FROM PREVIOUS VERSION -->
+<div id="studentDashboard" class="hidden min-h-screen pb-8">
+  <header class="app-header px-5 pt-6 pb-10 rounded-b-3xl">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex justify-between items-start gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="shrink-0" style="width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.2); background:#1a1a1c"><img id="studentAvatar" class="w-full h-full object-cover"></div>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-white/50 mb-0.5">خوش آمدی</p>
+            <h1 id="studentWelcomeName" class="text-lg font-black text-white truncate mb-1">—</h1>
+            <div id="studentWelcomeBeltWrap"><span class="belt-pill" style="background:rgba(255,255,255,.1); color:white; border-color:rgba(255,255,255,.2)"><span id="studentWelcomeBelt">—</span></span></div>
+          </div>
+        </div>
+        <div class="flex flex-col items-end gap-2 shrink-0">
+          <div class="text-right">
+            <div id="studentShamsiDisplay" class="text-[10px] font-bold text-white/70" dir="rtl"></div>
+            <div id="studentGregorianDisplay" class="text-[9px] text-white/40" dir="ltr"></div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="toggleDarkMode()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(255,255,255,.08); color:rgba(255,255,255,.7)"><i class="fa-solid fa-moon dark:hidden text-[10px]"></i><i class="fa-solid fa-sun hidden dark:block text-[10px]"></i></button>
+            <button onclick="logout()" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(193,18,31,.2); color:#ff6b73"><i class="fa-solid fa-power-off text-[10px]"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 -mt-6 space-y-3 max-w-2xl mx-auto">
+    <div id="studentAnnouncements"></div>
+    <div class="card p-4 cursor-pointer" style="border-right:3px solid var(--red)" onclick="openStudentChat()">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="stat-icon" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-comments"></i></div>
+          <div><div class="font-black text-sm">پیام با استاد</div><div id="studentChatPreview" class="text-[10px] mt-0.5 truncate" style="color:var(--muted); max-width:180px">—</div></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="studentChatBadge" style="background:var(--red); color:white; font-size:9px; font-weight:900; min-width:16px; height:16px; border-radius:8px; display:none; align-items:center; justify-content:center; padding:0 4px"></span>
+          <i class="fa-solid fa-chevron-left text-xs" style="color:var(--muted)"></i>
+        </div>
+      </div>
+    </div>
+    <div class="card p-5" style="box-shadow:0 8px 24px rgba(0,0,0,.08)">
+      <div class="flex items-center gap-5">
+        <div class="relative shrink-0" style="width:96px;height:96px">
+          <svg viewBox="0 0 100 100" class="w-full h-full" style="transform:rotate(-90deg)"><circle class="belt-ring-track" cx="50" cy="50" r="42" stroke-width="6"/><circle id="studentBeltRing" class="belt-ring-fill" cx="50" cy="50" r="42" stroke-width="6" stroke-dasharray="264" stroke-dashoffset="264"/></svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center"><div id="studentRingBelt" class="text-2xl">🥋</div><div id="studentRingPercent" class="text-[10px] font-black num" style="color:var(--muted)">0%</div></div>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-widest mb-1" style="color:var(--muted)">مسیر پیشرفت</div>
+          <div id="studentNextBeltText" class="text-sm font-black mb-1">—</div>
+          <div class="text-[11px]" style="color:var(--muted)">کمربند فعلی: <span id="studentCurrentBelt" class="font-bold" style="color:var(--ink)">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card p-4" style="border-right:3px solid var(--gold)"><div class="flex items-center gap-2 mb-2"><i class="fa-solid fa-pen-clip text-xs" style="color:var(--gold)"></i><h2 class="text-xs font-black uppercase tracking-wider" style="color:var(--gold)">یادداشت استاد</h2></div><p id="studentTeacherNotes" class="text-sm leading-relaxed">—</p></div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="card p-4"><div class="stat-icon mb-2" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-calendar-xmark"></i></div><div class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted)">غیبت‌ها</div><div id="studentAbsences" class="text-2xl font-black num mt-0.5" style="color:var(--red)">0</div></div>
+      <div class="card p-4"><div class="stat-icon mb-2" style="background:rgba(202,138,4,.1); color:var(--gold)"><i class="fa-solid fa-wallet"></i></div><div class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted)">بدهی</div><div id="studentDebt" class="text-lg font-black num mt-0.5" style="color:var(--gold)" dir="ltr">0</div></div>
+    </div>
+    <div class="card p-4"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-black">تاریخچه کمربند</h2><i class="fa-solid fa-award text-xs" style="color:var(--muted)"></i></div><div id="studentBeltHistory" class="space-y-1.5 max-h-52 overflow-y-auto"></div></div>
+    <div class="card p-4"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-black">مسابقات و مدال‌ها</h2><i class="fa-solid fa-trophy text-xs" style="color:var(--muted)"></i></div><div id="studentCompetitions" class="space-y-1.5 max-h-52 overflow-y-auto"></div></div>
+    <div class="card p-4"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-black">آخرین حضورها</h2><i class="fa-solid fa-clipboard-check text-xs" style="color:var(--muted)"></i></div><div id="studentAttendanceList" class="space-y-1.5 max-h-40 overflow-y-auto"></div></div>
+    <div class="card p-4"><div class="flex items-center justify-between mb-3"><h2 class="text-sm font-black">سابقه پرداخت‌ها</h2><i class="fa-solid fa-receipt text-xs" style="color:var(--muted)"></i></div><div id="studentPaymentsList" class="space-y-1.5 max-h-40 overflow-y-auto"></div></div>
+  </main>
+</div>
+
+<div id="studentChatModal" class="modal"><div class="modal-content" style="padding:0; display:flex; flex-direction:column; height:88vh">
+  <div class="flex items-center gap-2 p-3" style="border-bottom:1px solid var(--line)"><button onclick="closeModal('studentChatModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-xs"></i></button><div class="font-black text-sm">چت با استاد</div></div>
+  <div id="studentChatMessages" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+  <form class="p-2 flex gap-2" style="border-top:1px solid var(--line)" onsubmit="sendStudentMessage(event)"><input id="studentChatInput" class="field text-sm" placeholder="پیام خود را بنویسید..." autocomplete="off"><button type="submit" class="btn-primary px-4"><i class="fa-solid fa-paper-plane text-sm"></i></button></form>
+</div></div>
+
+<!-- ALL MODALS - KEEP HTML FROM PREVIOUS VERSION -->
+<div id="settingsModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">تنظیمات</h2><button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <div class="space-y-3">
+    <div><label class="form-label">شهریه ماهانه پیش‌فرض (تومان)</label><input id="defaultFeeInput" type="number" class="field num" dir="ltr" placeholder="500000"></div>
+    <button onclick="saveSettings()" class="btn-primary w-full">ذخیره</button>
+    <div style="height:1px;background:var(--line);margin:12px 0"></div>
+    <button onclick="openSupportModal()" class="btn-ghost w-full"><i class="fa-solid fa-headset ml-1"></i> پشتیبانی و تماس با ما</button>
+    <button onclick="exportAllData()" class="btn-ghost w-full"><i class="fa-solid fa-download ml-1"></i> دانلود پشتیبان (JSON)</button>
+  </div>
+</div></div>
+
+<div id="supportModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">پشتیبانی و تماس با ما</h2><button onclick="closeModal('supportModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <div class="space-y-2">
+    <a href="tel:09123456789" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(22,163,74,.1); color:#16a34a"><i class="fa-solid fa-phone"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">تلفن پشتیبانی</div><div class="font-black">۰۹۱۲۳۴۵۶۷۸۹</div></div></a>
+    <a href="https://wa.me/989123456789" target="_blank" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(37,211,102,.1); color:#25d366"><i class="fa-brands fa-whatsapp"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">واتساپ</div><div class="font-black">پیام در واتساپ</div></div></a>
+    <a href="mailto:support@example.com" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(202,138,4,.1); color:var(--gold)"><i class="fa-solid fa-envelope"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">ایمیل</div><div class="font-black" dir="ltr">support@example.com</div></div></a>
+  </div>
+</div></div>
+
+<div id="studentProfileModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">پروفایل هنرجو</h2><button onclick="closeModal('studentProfileModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <div class="text-center mb-4"><div class="mx-auto mb-3" style="width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid var(--line)"><img id="profileAvatar" class="w-full h-full object-cover"></div><h3 id="profileName" class="text-xl font-black"></h3><div id="profileBelt" class="belt-pill mt-2 inline-flex"></div></div>
+  <div class="grid grid-cols-2 gap-2 mb-4"><div class="card-elevated p-3 text-center"><div class="text-[9px] font-bold uppercase tracking-wider" style="color:var(--muted)">حضور</div><div id="profileTotalPresent" class="text-xl font-black num mt-0.5" style="color:#16a34a">0</div></div><div class="card-elevated p-3 text-center"><div class="text-[9px] font-bold uppercase tracking-wider" style="color:var(--muted)">درصد</div><div id="profileAttendanceRate" class="text-xl font-black num mt-0.5" style="color:var(--red)">0%</div></div></div>
+  <div class="space-y-0 text-sm mb-4">
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">نام پدر</span><span id="profileFatherName" class="font-bold"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">کد ملی</span><span id="profileNationalId" class="font-bold num" dir="ltr"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">تلفن</span><span id="profilePhone" class="font-bold num" dir="ltr"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">قد / وزن</span><span id="profileBody" class="font-bold num"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">تاریخ تولد</span><span id="profileBirthday" class="font-bold num"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">ولی</span><span id="profileGuardian" class="font-bold text-xs"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">اضطراری</span><span id="profileEmergency" class="font-bold text-xs"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">گروه</span><span id="profileClass" class="font-bold"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">وضعیت</span><span id="profileStatus" class="font-bold"></span></div>
+    <div class="flex justify-between py-2" style="border-bottom:1px solid var(--line)"><span style="color:var(--muted)">باشگاه</span><span id="profileClub" class="font-bold"></span></div>
+    <div class="flex justify-between py-2"><span style="color:var(--muted)">TKDbank</span><span id="profileTkdbank" class="font-bold text-xs" dir="ltr"></span></div>
+  </div>
+  <div class="grid grid-cols-2 gap-2"><button onclick="openEditStudentFromProfile()" class="btn-ghost text-xs">ویرایش</button><button onclick="openPromoteBeltModal()" class="btn-primary text-xs">ارتقا</button></div>
+  <button onclick="openChatWithStudent(currentStudentIdInProfile)" class="btn-ghost w-full mt-2 text-xs"><i class="fa-solid fa-comments ml-1"></i> چت با این هنرجو</button>
+  <button onclick="openAddCompetitionForStudent()" class="btn-ghost w-full mt-2 text-xs"><i class="fa-solid fa-trophy ml-1"></i> ثبت مسابقه</button>
+</div></div>
+
+<div id="promoteBeltModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">ارتقا کمربند</h2><button onclick="closeModal('promoteBeltModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="promoteBeltForm" class="space-y-3">
+    <input type="hidden" name="id">
+    <div><label class="form-label">کمربند جدید <span class="req">*</span></label><select name="new_belt" class="field font-bold"><option value="سفید">سفید</option><option value="زرد">زرد</option><option value="سبز">سبز</option><option value="آبی">آبی</option><option value="قرمز">قرمز</option><option value="مشکی">مشکی</option><option value="دان ۱">دان ۱</option><option value="دان ۲">دان ۲</option><option value="دان ۳">دان ۳</option></select></div>
+    <div><label class="form-label">تاریخ آزمون</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="exam_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="exam_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="exam_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">نتیجه آزمون</label><textarea name="exam_results" rows="3" class="field"></textarea></div>
+    <button type="submit" class="btn-primary w-full">ثبت ارتقا 🏆</button>
+  </form>
+</div></div>
+
+<div id="addStudentModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">افزودن هنرجو</h2><button onclick="closeModal('addStudentModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="addStudentForm" class="space-y-3">
+    <div><label class="form-label">نام و نام خانوادگی <span class="req">*</span></label><input name="full_name" required class="field"></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام پدر</label><input name="father_name" class="field"></div><div><label class="form-label">کد ملی <span class="req">*</span></label><input name="national_id" required class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">باشگاه <span class="req">*</span></label><select name="club" required class="field"><option value="atlas">تکواندو اطلس</option><option value="hasanabad">تکواندو حسن آباد یاسوکند</option></select></div>
+    <div><label class="form-label">گروه سنی</label><select name="age_group" class="field"><option value="child">کودک (زیر ۱۲)</option><option value="teen" selected>نوجوان (۱۲ تا ۱۸)</option><option value="adult">بزرگسال (بالای ۱۸)</option><option value="team">تیم مسابقه</option></select></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">تلفن هنرجو</label><input name="phone" class="field num" dir="ltr"></div><div><label class="form-label">تلفن والدین</label><input name="parent_phone" class="field num" dir="ltr"></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">قد (cm)</label><input name="height" class="field num" dir="ltr"></div><div><label class="form-label">وزن (kg)</label><input name="weight" class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">تاریخ تولد</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="birthday_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="birthday_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="birthday_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام ولی</label><input name="guardian_name" class="field"></div><div><label class="form-label">تلفن ولی</label><input name="guardian_phone" class="field num" dir="ltr"></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام اضطراری</label><input name="emergency_name" class="field"></div><div><label class="form-label">تلفن اضطراری</label><input name="emergency_phone" class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">کمربند</label><select name="belt_rank" class="field"><option value="سفید">سفید</option><option value="زرد">زرد</option><option value="سبز">سبز</option><option value="آبی">آبی</option><option value="قرمز">قرمز</option><option value="مشکی">مشکی</option></select></div>
+    <div><label class="form-label">تاریخ عضویت</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="join_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="join_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="join_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">تاریخ انقضا</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="expiry_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="expiry_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="expiry_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">شماره TKDbank</label><input name="tkdbank_id" class="field num" dir="ltr"></div>
+    <div><label class="form-label">عکس (اختیاری)</label><input name="photo" type="file" accept="image/*" class="field" style="padding:8px"></div>
+    <div><label class="form-label">وضعیت عضویت</label><select name="status" class="field"><option value="active" selected>فعال</option><option value="frozen">منجمد</option><option value="left">رها کرده</option></select></div>
+    <div><label class="form-label">رمز عبور هنرجو <span class="req">*</span></label><input name="student_password" required class="field num" dir="ltr"></div>
+    <div><label class="form-label">یادداشت</label><input name="teacher_notes" class="field"></div>
+    <button type="submit" class="btn-primary w-full mt-1">ثبت هنرجو</button>
+  </form>
+</div></div>
+
+<div id="editStudentModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">ویرایش هنرجو</h2><button onclick="closeModal('editStudentModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="editStudentForm" class="space-y-3">
+    <input type="hidden" name="id"><input type="hidden" name="old_photo">
+    <div><label class="form-label">نام و نام خانوادگی <span class="req">*</span></label><input name="full_name" required class="field"></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام پدر</label><input name="father_name" class="field"></div><div><label class="form-label">کد ملی</label><input name="national_id" class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">باشگاه</label><select name="club" class="field"><option value="atlas">تکواندو اطلس</option><option value="hasanabad">تکواندو حسن آباد یاسوکند</option></select></div>
+    <div><label class="form-label">گروه سنی</label><select name="age_group" class="field"><option value="child">کودک</option><option value="teen">نوجوان</option><option value="adult">بزرگسال</option><option value="team">تیم مسابقه</option></select></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">تلفن</label><input name="phone" class="field num" dir="ltr"></div><div><label class="form-label">تلفن والدین</label><input name="parent_phone" class="field num" dir="ltr"></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">قد</label><input name="height" class="field num" dir="ltr"></div><div><label class="form-label">وزن</label><input name="weight" class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">تاریخ تولد</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="birthday_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="birthday_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="birthday_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام ولی</label><input name="guardian_name" class="field"></div><div><label class="form-label">تلفن ولی</label><input name="guardian_phone" class="field num" dir="ltr"></div></div>
+    <div class="grid grid-cols-2 gap-2"><div><label class="form-label">نام اضطراری</label><input name="emergency_name" class="field"></div><div><label class="form-label">تلفن اضطراری</label><input name="emergency_phone" class="field num" dir="ltr"></div></div>
+    <div><label class="form-label">کمربند</label><select name="belt_rank" class="field"><option value="سفید">سفید</option><option value="زرد">زرد</option><option value="سبز">سبز</option><option value="آبی">آبی</option><option value="قرمز">قرمز</option><option value="مشکی">مشکی</option><option value="دان ۱">دان ۱</option><option value="دان ۲">دان ۲</option><option value="دان ۳">دان ۳</option></select></div>
+    <div><label class="form-label">تاریخ عضویت</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="join_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="join_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="join_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">تاریخ انقضا</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="expiry_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="expiry_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="expiry_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">شماره TKDbank</label><input name="tkdbank_id" class="field num" dir="ltr"></div>
+    <div><label class="form-label">تغییر عکس</label><input name="photo" type="file" accept="image/*" class="field" style="padding:8px"></div>
+    <div><label class="form-label">وضعیت</label><select name="status" class="field"><option value="active">فعال</option><option value="frozen">منجمد</option><option value="left">رها کرده</option></select></div>
+    <div><label class="form-label">رمز عبور</label><input name="student_password" class="field num" dir="ltr"></div>
+    <div><label class="form-label">یادداشت</label><input name="teacher_notes" class="field"></div>
+    <button type="submit" class="btn-primary w-full mt-1">ذخیره تغییرات</button>
+  </form>
+</div></div>
+
+<div id="addPaymentModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">ثبت پرداخت</h2><button onclick="closeModal('addPaymentModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="addPaymentForm" class="space-y-3">
+    <div><label class="form-label">هنرجو <span class="req">*</span></label><select name="student_id" required id="paymentStudentSelect" class="field font-bold"></select></div>
+    <div><label class="form-label">مبلغ (تومان) <span class="req">*</span></label><input name="amount" id="paymentAmountInput" type="number" required class="field num" dir="ltr"></div>
+    <div><label class="form-label">ماه <span class="req">*</span></label><input name="for_month" placeholder="1404/08" required class="field num" dir="ltr"></div>
+    <div><label class="form-label">سررسید</label><input name="due_date" placeholder="1404/08/15" class="field num" dir="ltr"></div>
+    <div><label class="form-label">وضعیت</label><select name="status" class="field"><option value="پرداخت شده">پرداخت شده ✓</option><option value="پرداخت نشده">پرداخت نشده ✗</option></select></div>
+    <button type="submit" class="btn-primary w-full mt-1">ثبت پرداخت</button>
+  </form>
+</div></div>
+
+<div id="editPaymentModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">ویرایش پرداخت</h2><button onclick="closeModal('editPaymentModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="editPaymentForm" class="space-y-3">
+    <input type="hidden" name="id">
+    <div><label class="form-label">هنرجو <span class="req">*</span></label><select name="student_id" required class="field font-bold"></select></div>
+    <div><label class="form-label">مبلغ <span class="req">*</span></label><input name="amount" type="number" required class="field num" dir="ltr"></div>
+    <div><label class="form-label">ماه <span class="req">*</span></label><input name="for_month" required class="field num" dir="ltr"></div>
+    <div><label class="form-label">سررسید</label><input name="due_date" class="field num" dir="ltr"></div>
+    <div><label class="form-label">وضعیت</label><select name="status" class="field"><option value="پرداخت شده">پرداخت شده</option><option value="پرداخت نشده">پرداخت نشده</option></select></div>
+    <button type="submit" class="btn-primary w-full mt-1">ذخیره</button>
+  </form>
+</div></div>
+
+<div id="addAnnouncementModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">اطلاع‌رسانی جدید</h2><button onclick="closeModal('addAnnouncementModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="addAnnouncementForm" class="space-y-3">
+    <div><label class="form-label">عنوان <span class="req">*</span></label><input name="title" required class="field"></div>
+    <div><label class="form-label">متن <span class="req">*</span></label><textarea name="body" required rows="3" class="field"></textarea></div>
+    <div><label class="form-label">باشگاه مخاطب</label><select name="club" class="field"><option value="atlas">تکواندو اطلس</option><option value="hasanabad">تکواندو حسن آباد یاسوکند</option><option value="all">هر دو</option></select></div>
+    <div><label class="form-label">گروه</label><select name="audience" class="field"><option value="all">همه</option><option value="child">کودک</option><option value="teen">نوجوان</option><option value="adult">بزرگسال</option><option value="team">تیم مسابقه</option></select></div>
+    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="important" class="w-4 h-4"> <span class="font-bold">مهم</span></label>
+    <button type="submit" class="btn-primary w-full mt-1">ارسال</button>
+  </form>
+</div></div>
+
+<div id="addCompetitionModal" class="modal"><div class="modal-content">
+  <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">ثبت مسابقه</h2><button onclick="closeModal('addCompetitionModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
+  <form id="addCompetitionForm" class="space-y-3">
+    <input type="hidden" name="id">
+    <div><label class="form-label">هنرجو <span class="req">*</span></label><select name="student_id" required id="competitionStudentSelect" class="field font-bold"></select></div>
+    <div><label class="form-label">نام مسابقه <span class="req">*</span></label><input name="title" required class="field"></div>
+    <div><label class="form-label">تاریخ</label><div class="grid grid-cols-3 gap-1.5"><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">روز</div><input name="comp_day" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">ماه</div><input name="comp_month" class="field num text-center" dir="ltr" maxlength="2"></div><div><div class="text-[9px] text-center mb-0.5" style="color:var(--muted)">سال</div><input name="comp_year" class="field num text-center" dir="ltr" maxlength="4"></div></div></div>
+    <div><label class="form-label">محل</label><input name="location" class="field"></div>
+    <div><label class="form-label">مدال</label><select name="medal" class="field"><option value="none">بدون مدال</option><option value="gold">🥇 طلا</option><option value="silver">🥈 نقره</option><option value="bronze">🥉 برنز</option></select></div>
+    <div><label class="form-label">رده</label><input name="category" class="field"></div>
+    <div><label class="form-label">یادداشت</label><textarea name="notes" rows="2" class="field"></textarea></div>
+    <button type="submit" class="btn-primary w-full mt-1">ثبت</button>
+  </form>
+</div></div>
+
+<script>
+// ==================== SUPABASE ====================
+const SUPABASE_URL = 'https://wjjbsyttaigcealgfthk.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_5rY3FGPahRAfuFRSPGykTw_Ov8slLNX';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ==================== STATE ====================
+let students = [], payments = [], attendance = [], announcements = [], competitions = [], beltHistory = [], messages = [];
+let settings = { default_fee: '', teacher_phone: '' };
+let currentTab = 'dashboard', activeDate = new Date(), currentStudentIdInProfile = null;
+let currentStudent = null;
+let currentChatStudentId = null;
+let currentClub = localStorage.getItem('dojang_club') || 'atlas';
+let realtimeChannel = null;
+
+const CLUBS = { atlas: 'تکواندو اطلس', hasanabad: 'تکواندو حسن آباد یاسوکند' };
+const beltPalette = {
+  'سفید': { bg:'#ffffff',text:'#111111',border:'#d4d4d4',emoji:'🥋',rank:0 },
+  'زرد':  { bg:'#fbbf24',text:'#111111',border:'#f59e0b',emoji:'🥋',rank:1 },
+  'سبز':  { bg:'#16a34a',text:'#ffffff',border:'#15803d',emoji:'🥋',rank:2 },
+  'آبی':  { bg:'#2563eb',text:'#ffffff',border:'#1d4ed8',emoji:'🥋',rank:3 },
+  'قرمز': { bg:'#dc2626',text:'#ffffff',border:'#b91c1c',emoji:'🥋',rank:4 },
+  'مشکی': { bg:'#171717',text:'#ffffff',border:'#000000',emoji:'🥋',rank:5 },
+  'دان ۱':{ bg:'#171717',text:'#fbbf24',border:'#fbbf24',emoji:'🏆',rank:6 },
+  'دان ۲':{ bg:'#171717',text:'#fbbf24',border:'#fbbf24',emoji:'🏆',rank:7 },
+  'دان ۳':{ bg:'#171717',text:'#fbbf24',border:'#fbbf24',emoji:'🏆',rank:8 }
+};
+const BELTS = ['سفید','زرد','سبز','آبی','قرمز','مشکی','دان ۱','دان ۲','دان ۳'];
+const statusLabels = { active:'فعال',frozen:'منجمد',left:'رها کرده' };
+const classLabels = { child:'کودک',teen:'نوجوان',adult:'بزرگسال',team:'تیم مسابقه' };
+function beltStyle(b) { const p = beltPalette[b] || beltPalette['سفید']; return `background:${p.bg}; color:${p.text}; border-color:${p.border}`; }
+function beltRank(b) { return (beltPalette[b]||beltPalette['سفید']).rank; }
+function statusLabel(k) { return statusLabels[k]||k; }
+function classLabel(k) { return classLabels[k]||k; }
+
+const avatars = {
+  child: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#f1ece1'/><circle cx='50' cy='50' r='26' fill='#fbbf24'/><circle cx='42' cy='46' r='3' fill='#0f0f10'/><circle cx='58' cy='46' r='3' fill='#0f0f10'/><path d='M42 60 Q50 66 58 60' stroke='#0f0f10' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>`,
+  teen: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#f1ece1'/><circle cx='50' cy='50' r='28' fill='#c1121f'/><circle cx='42' cy='46' r='3' fill='#ffffff'/><circle cx='58' cy='46' r='3' fill='#ffffff'/><path d='M42 60 Q50 65 58 60' stroke='#ffffff' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>`,
+  adult: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#f1ece1'/><circle cx='50' cy='50' r='30' fill='#171717'/><circle cx='42' cy='46' r='3' fill='#fbbf24'/><circle cx='58' cy='46' r='3' fill='#fbbf24'/><path d='M44 60 L56 60' stroke='#fbbf24' stroke-width='2.5' stroke-linecap='round'/></svg>`,
+  team: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='#f1ece1'/><circle cx='50' cy='50' r='30' fill='#ca8a04'/><circle cx='42' cy='46' r='3' fill='#ffffff'/><circle cx='58' cy='46' r='3' fill='#ffffff'/><path d='M42 60 Q50 66 58 60' stroke='#ffffff' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>`
+};
+function getAvatarUrl(student) { if (student.photo) return student.photo; return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(avatars[student.age_group]||avatars.teen)}`; }
+
+function todayShamsi() { return new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'}); }
+function toman(n) { return Number(n||0).toLocaleString('fa-IR'); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function formatTime(ts) { return new Date(ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}); }
+function normalizeDigits(s) {
+  if (!s) return '';
+  return String(s).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+function phoneToEmail(phone) { return normalizeDigits(phone).replace(/[^0-9]/g,'') + '@dojang.local'; }
+function getDate(form, prefix) {
+  const y = (form[prefix+'_year']?.value||'').trim();
+  const m = (form[prefix+'_month']?.value||'').trim();
+  const d = (form[prefix+'_day']?.value||'').trim();
+  if (!y && !m && !d) return null;
+  return `${y}/${m}/${d}`;
+}
+function setDate(form, prefix, val) {
+  const parts = (val||'').split('/');
+  if (form[prefix+'_year']) form[prefix+'_year'].value = parts[0]||'';
+  if (form[prefix+'_month']) form[prefix+'_month'].value = parts[1]||'';
+  if (form[prefix+'_day']) form[prefix+'_day'].value = parts[2]||'';
+}
+
+// ==================== CLOCK / THEME ====================
+function updateClock() {
+  const now = new Date();
+  const sd = now.toLocaleDateString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'});
+  const st = now.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const gd = now.toLocaleDateString('en-GB',{year:'numeric',month:'2-digit',day:'2-digit'});
+  ['liveShamsiDisplay','studentShamsiDisplay'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=`📅 ${sd} · ${st}`;});
+  ['liveGregorianDisplay','studentGregorianDisplay'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=gd;});
+}
+updateClock(); setInterval(updateClock,1000);
+function toggleDarkMode() { const h=document.documentElement; if(h.classList.contains('dark')){h.classList.remove('dark');localStorage.setItem('theme','light');}else{h.classList.add('dark');localStorage.setItem('theme','dark');} }
+
+// ==================== MODALS ====================
+function openModal(id) {
+  if (id === 'addPaymentModal' && settings.default_fee) { const a=document.getElementById('paymentAmountInput'); if(a) a.value = settings.default_fee; }
+  if (id === 'addStudentModal') { const form=document.getElementById('addStudentForm'); if(form){form.reset(); if(form.club) form.club.value=currentClub;} }
+  const m=document.getElementById(id); if(m){m.classList.add('active');document.body.style.overflow='hidden';}
+}
+function closeModal(id) { const m=document.getElementById(id); if(m){m.classList.remove('active');document.body.style.overflow='auto';} }
+
+// ==================== AUTH ====================
+function setLoginMode(mode) {
+  const tT=document.getElementById('tabTeacher'),sT=document.getElementById('tabStudent');
+  const tF=document.getElementById('teacherLoginForm'),sF=document.getElementById('studentLoginForm'),sf=document.getElementById('teacherSignupForm');
+  document.getElementById('loginError').textContent='';
+  if(mode==='teacher'){tT.style.cssText='background:var(--red);color:white';sT.style.cssText='color:rgba(255,255,255,.5)';tF.classList.remove('hidden');sF.classList.add('hidden');sf.classList.add('hidden');}
+  else{sT.style.cssText='background:var(--red);color:white';tT.style.cssText='color:rgba(255,255,255,.5)';sF.classList.remove('hidden');tF.classList.add('hidden');sf.classList.add('hidden');}
+}
+function showSignupForm() { document.getElementById('teacherLoginForm').classList.add('hidden'); document.getElementById('teacherSignupForm').classList.remove('hidden'); document.getElementById('loginError').textContent=''; }
+function showLoginForm() { document.getElementById('teacherSignupForm').classList.add('hidden'); document.getElementById('teacherLoginForm').classList.remove('hidden'); document.getElementById('loginError').textContent=''; }
+function setGuideTab(mode) {
+  document.getElementById('guideTeacherTab').classList.toggle('active',mode==='teacher');
+  document.getElementById('guideStudentTab').classList.toggle('active',mode==='student');
+  document.getElementById('guideTeacherContent').classList.toggle('hidden',mode!=='teacher');
+  document.getElementById('guideStudentContent').classList.toggle('hidden',mode!=='student');
+}
+
+async function teacherSignup() {
+  const phone = normalizeDigits(document.getElementById('signupPhone').value.trim().replace(/[\s-]/g,''));
+  const p1 = document.getElementById('signupPassword').value;
+  const p2 = document.getElementById('signupPassword2').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if (!/^09\d{9}$/.test(phone)) { errEl.textContent = 'شماره باید با 09 شروع و ۱۱ رقم باشد'; return; }
+  if (p1.length < 6) { errEl.textContent = 'رمز باید حداقل ۶ کاراکتر باشد'; return; }
+  if (p1 !== p2) { errEl.textContent = 'رمزها یکسان نیستند'; return; }
+  const btn = document.getElementById('teacherSignupBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '...';
+  try {
+    const email = phoneToEmail(phone);
+    const { data, error } = await db.auth.signUp({ email, password: p1 });
+    if (error) { errEl.textContent = error.message; return; }
+    if (!data.session) {
+      errEl.textContent = 'ثبت‌نام انجام شد ولی نیاز به تایید ایمیل است. لطفاً در Supabase، "Confirm email" را غیرفعال کنید.';
+      return;
+    }
+    // Update settings
+    await db.from('settings').upsert({ id: 1, teacher_phone: phone });
+    settings.teacher_phone = phone;
+    await enterTeacherPanel();
+  } catch (e) { errEl.textContent = e.message; }
+  finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+
+async function teacherLogin() {
+  const phone = normalizeDigits(document.getElementById('loginPhone').value.trim().replace(/[\s-]/g,''));
+  const pass = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if (!phone || !pass) { errEl.textContent = 'شماره و رمز را وارد کنید'; return; }
+  const btn = document.getElementById('teacherLoginBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '...';
+  try {
+    const { error } = await db.auth.signInWithPassword({ email: phoneToEmail(phone), password: pass });
+    if (error) { errEl.textContent = 'شماره یا رمز اشتباه است'; return; }
+    await enterTeacherPanel();
+  } catch (e) { errEl.textContent = e.message; }
+  finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+
+async function enterTeacherPanel() {
+  currentStudent = null;
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+  document.getElementById('studentDashboard').classList.add('hidden');
+  updateClubUI();
+  await fetchAllData();
+  await loadSettings();
+  renderAll();
+  updateDateUI();
+  showTab('dashboard');
+  setupRealtime();
+}
+
+async function studentLogin() {
+  const nid = normalizeDigits(document.getElementById('studentNationalId').value.trim());
+  const pass = document.getElementById('studentPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if (!nid || !pass) { errEl.textContent = 'کد ملی و رمز را وارد کنید'; return; }
+  const btn = document.getElementById('studentLoginBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = '...';
+  try {
+    const { data: authData, error: authErr } = await db.auth.signInAnonymously();
+    if (authErr) { errEl.textContent = authErr.message; return; }
+    const { data: studentId, error: rpcErr } = await db.rpc('bind_student_auth', { p_national_id: nid, p_password: pass });
+    if (rpcErr || !studentId) { await db.auth.signOut(); errEl.textContent = 'کد ملی یا رمز اشتباه است'; return; }
+    await fetchAllData();
+    currentStudent = students.find(s => s.id === studentId) || students[0];
+    if (!currentStudent) { await db.auth.signOut(); errEl.textContent = 'خطا در بارگذاری'; return; }
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appScreen').classList.add('hidden');
+    document.getElementById('studentDashboard').classList.remove('hidden');
+    loadStudentDashboard();
+    setupRealtime();
+  } catch (e) { errEl.textContent = e.message; }
+  finally { btn.disabled = false; btn.innerHTML = orig; }
+}
+
+async function logout() {
+  try { if (realtimeChannel) await db.removeChannel(realtimeChannel); } catch(e){}
+  await db.auth.signOut();
+  location.reload();
+}
+
+// ==================== DATA LOADING ====================
+async function fetchAllData() {
+  try {
+    const { data: session } = await db.auth.getSession();
+    const isTeacher = session?.session?.user && !session.session.user.is_anonymous;
+
+    if (isTeacher) {
+      const [st, py, at, an, co, bh, ms] = await Promise.all([
+        db.from('students').select('*').order('created_at', { ascending: false }),
+        db.from('payments').select('*').order('created_at', { ascending: false }),
+        db.from('attendance').select('*'),
+        db.from('announcements').select('*').order('created_at', { ascending: false }),
+        db.from('competitions').select('*').order('created_at', { ascending: false }),
+        db.from('belt_history').select('*').order('created_at', { ascending: false }),
+        db.from('messages').select('*').order('created_at', { ascending: true })
+      ]);
+      students = st.data || [];
+      payments = py.data || [];
+      attendance = at.data || [];
+      announcements = an.data || [];
+      competitions = co.data || [];
+      beltHistory = bh.data || [];
+      messages = ms.data || [];
+    } else if (currentStudent) {
+      const sid = currentStudent.id;
+      const [py, at, an, co, bh, ms] = await Promise.all([
+        db.from('payments').select('*').eq('student_id', sid).order('created_at', { ascending: false }),
+        db.from('attendance').select('*').eq('student_id', sid),
+        db.from('announcements').select('*').order('created_at', { ascending: false }),
+        db.from('competitions').select('*').eq('student_id', sid).order('created_at', { ascending: false }),
+        db.from('belt_history').select('*').eq('student_id', sid).order('created_at', { ascending: false }),
+        db.from('messages').select('*').eq('student_id', sid).order('created_at', { ascending: true })
+      ]);
+      payments = py.data || [];
+      attendance = at.data || [];
+      announcements = an.data || [];
+      competitions = co.data || [];
+      beltHistory = bh.data || [];
+      messages = ms.data || [];
+    }
+  } catch (e) { console.error('fetch error', e); }
+}
+
+async function loadSettings() {
+  try {
+    const { data } = await db.from('settings').select('*').eq('id', 1).maybeSingle();
+    if (data) settings = data;
+  } catch(e){}
+}
+
+// ==================== REALTIME ====================
+function setupRealtime() {
+  if (realtimeChannel) { try { db.removeChannel(realtimeChannel); } catch(e){} }
+  realtimeChannel = db.channel('db-changes');
+  const isTeacher = !currentStudent;
+
+  const msgFilter = isTeacher ? undefined : { filter: `student_id=eq.${currentStudent.id}` };
+
+  realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'messages', ...(msgFilter||{}) }, async (payload) => {
+    if (payload.eventType === 'INSERT') {
+      messages.push(payload.new);
+    } else if (payload.eventType === 'UPDATE') {
+      const idx = messages.findIndex(m => m.id === payload.new.id);
+      if (idx > -1) messages[idx] = payload.new; else messages.push(payload.new);
+    } else if (payload.eventType === 'DELETE') {
+      messages = messages.filter(m => m.id !== payload.old.id);
+    }
+    // Re-render
+    if (currentStudent) {
+      updateStudentChatUI();
+      if (document.getElementById('studentChatModal')?.classList.contains('active')) renderStudentChatMessages();
+    } else {
+      updateMessagesBadge();
+      if (currentChatStudentId !== null) renderChatMessages();
+      else if (currentTab === 'messages') renderConversationList();
+    }
+  });
+
+  if (isTeacher) {
+    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'students' }, async () => {
+      await fetchAllData();
+      renderAll();
+    });
+    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'attendance' }, async (payload) => {
+      if (payload.eventType === 'INSERT') attendance.push(payload.new);
+      else if (payload.eventType === 'UPDATE') { const i = attendance.findIndex(a=>a.id===payload.new.id); if(i>-1) attendance[i]=payload.new; }
+      else if (payload.eventType === 'DELETE') attendance = attendance.filter(a=>a.id!==payload.old.id);
+      renderAttendance(); renderDashboard();
+    });
+    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'payments' }, async (payload) => {
+      if (payload.eventType === 'INSERT') payments.push(payload.new);
+      else if (payload.eventType === 'UPDATE') { const i = payments.findIndex(p=>p.id===payload.new.id); if(i>-1) payments[i]=payload.new; }
+      else if (payload.eventType === 'DELETE') payments = payments.filter(p=>p.id!==payload.old.id);
+      renderPayments(); renderDashboard();
+    });
+  }
+
+  realtimeChannel.subscribe();
+}
+
+// ==================== CLUB ====================
+function setClub(club) {
+  currentClub = club;
+  localStorage.setItem('dojang_club', club);
+  currentChatStudentId = null;
+  document.getElementById('chatView')?.classList.add('hidden');
+  document.getElementById('conversationListView')?.classList.remove('hidden');
+  updateClubUI();
+  renderAll();
+}
+function updateClubUI() {
+  document.querySelectorAll('.club-toggle-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('currentClub' === 'atlas' ? 'clubAtlas' : 'clubHasanabad')?.classList.add('active');
+  const btn = document.getElementById(currentClub==='atlas'?'clubAtlas':'clubHasanabad');
+  if (btn) btn.classList.add('active');
+}
+function studentsInClub() { return students.filter(s=>s.club===currentClub); }
+function paymentsInClub() { const ids=studentsInClub().map(s=>s.id); return payments.filter(p=>ids.includes(p.student_id)); }
+function attendanceForClub() { const ids=studentsInClub().map(s=>s.id); return attendance.filter(a=>ids.includes(a.student_id)); }
+function competitionsInClub() { const ids=studentsInClub().map(s=>s.id); return competitions.filter(c=>ids.includes(c.student_id)); }
+function messagesInClub() { const ids=studentsInClub().map(s=>s.id); return messages.filter(m=>ids.includes(m.student_id)); }
+
+// ==================== RENDER ALL ====================
+function renderAll() {
+  renderStudents(); renderPayments(); renderDashboard();
+  renderAnnouncements(); renderBirthdays(); renderCompetitions();
+  updateMessagesBadge();
+  if (currentChatStudentId===null && currentTab==='messages') renderConversationList();
+}
+
+function renderDashboard() {
+  const inClub = studentsInClub();
+  document.getElementById('statTotalStudents').textContent = inClub.filter(s=>s.status==='active').length.toLocaleString('fa-IR');
+  const now=new Date(); const cm=now.getMonth(), cy=now.getFullYear();
+  let mi=0;
+  paymentsInClub().forEach(p=>{if(p.status==='پرداخت شده'&&p.paid_at){const d=new Date(p.paid_at);if(d.getMonth()===cm&&d.getFullYear()===cy)mi+=Number(p.amount);}});
+  document.getElementById('statMonthlyIncome').textContent = toman(mi);
+
+  const cEl=document.getElementById('attendanceChart'); cEl.innerHTML='';
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const ds=d.toLocaleDateString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'});
+    const pc=attendanceForClub().filter(a=>normalizeDigits(a.date)===normalizeDigits(ds)&&a.status==='حاضر').length;
+    const h=inClub.length?(pc/inClub.length)*100:0;
+    cEl.innerHTML+=`<div class="flex flex-col items-center flex-1 h-full justify-end">
+      <span class="text-[9px] font-black num mb-1" style="color:#16a34a">${pc}</span>
+      <div class="w-full rounded-t-md" style="height:${Math.max(h,6)}%; background:linear-gradient(180deg,#22c55e,#16a34a)"></div>
+      <span class="text-[9px] mt-1.5 font-bold" style="color:var(--muted)">${d.toLocaleDateString('fa-IR',{weekday:'narrow'})}</span></div>`;
+  }
+  const iEl=document.getElementById('incomeChart'); iEl.innerHTML='';
+  const monthly=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(cy,cm-i,1); const m=d.getMonth(),y=d.getFullYear(); let inc=0;
+    paymentsInClub().forEach(p=>{if(p.status==='پرداخت شده'&&p.paid_at){const pd=new Date(p.paid_at);if(pd.getMonth()===m&&pd.getFullYear()===y)inc+=Number(p.amount);}});
+    monthly.push({month:d.toLocaleDateString('fa-IR',{month:'short'}),amount:inc});
+  }
+  const max=Math.max(...monthly.map(m=>m.amount),1);
+  monthly.forEach(m=>{
+    const h=(m.amount/max)*100;
+    iEl.innerHTML+=`<div class="flex flex-col items-center flex-1 h-full justify-end">
+      <span class="text-[9px] font-black num mb-1" style="color:var(--gold)">${(m.amount/1000).toLocaleString('fa-IR')}k</span>
+      <div class="w-full rounded-t-md" style="height:${Math.max(h,6)}%; background:linear-gradient(180deg,var(--gold-light),var(--gold))"></div>
+      <span class="text-[9px] mt-1.5 font-bold" style="color:var(--muted)">${m.month}</span></div>`;
+  });
+  const recent=paymentsInClub().slice(0,4);
+  const rEl=document.getElementById('recentPaymentsList');
+  if(!recent.length) rEl.innerHTML='<p class="text-xs py-3 text-center" style="color:var(--muted)">هنوز پرداختی ثبت نشده</p>';
+  else rEl.innerHTML=recent.map(p=>{
+    const st=students.find(s=>s.id===p.student_id);
+    return `<div class="flex justify-between items-center py-2">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:${p.status==='پرداخت شده'?'#16a34a':'var(--red)'}"></span><span class="text-sm font-bold">${escapeHtml(st?.full_name||'—')}</span></div>
+      <span class="text-xs font-bold num" style="color:${p.status==='پرداخت شده'?'#16a34a':'var(--red)'}" dir="ltr">${toman(p.amount)}</span></div>`;
+  }).join('');
+}
+
+function renderAnnouncements() {
+  const box=document.getElementById('announcementsBox'); if(!box) return;
+  const visible=announcements.filter(a=>a.club==='all'||a.club===currentClub||!a.club).slice(0,3);
+  if(!visible.length){box.innerHTML='';return;}
+  box.innerHTML=visible.map(a=>`
+    <div class="announce-card card p-3 mb-2">
+      <div class="flex justify-between items-start gap-2 mb-1">
+        <div class="flex items-center gap-2">${a.important?'<i class="fa-solid fa-bullhorn text-xs" style="color:var(--red)"></i>':'<i class="fa-solid fa-circle-info text-xs" style="color:var(--gold)"></i>'}<span class="text-sm font-black">${escapeHtml(a.title)}</span></div>
+        <button onclick="deleteAnnouncement(${a.id})" class="w-6 h-6 rounded-md flex items-center justify-center" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-xmark text-[9px]"></i></button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(a.body)}</p>
+      <div class="text-[9px] mt-1.5 font-bold" style="color:var(--muted)">${a.date||''}</div>
+    </div>`).join('');
+}
+
+function renderBirthdays() {
+  const box=document.getElementById('birthdaysBox'); if(!box) return;
+  const todayParts = normalizeDigits(new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'})).split('/');
+  if(todayParts.length<3){box.innerHTML='';return;}
+  const todayMD = todayParts[1].padStart(2,'0')+'/'+todayParts[2].padStart(2,'0');
+  const soon = studentsInClub().filter(s=>{
+    if(!s.birthday) return false;
+    const parts = normalizeDigits(s.birthday).split('/');
+    if(parts.length<3) return false;
+    return parts[1].padStart(2,'0')+'/'+parts[2].padStart(2,'0') === todayMD;
+  });
+  if(!soon.length){box.innerHTML='';return;}
+  box.innerHTML=`<div class="card p-3 mb-2" style="background:linear-gradient(135deg,rgba(202,138,4,.1),rgba(234,179,8,.05)); border-right:3px solid var(--gold)">
+    <div class="flex items-center gap-2 mb-1"><span style="font-size:16px">🎂</span><span class="text-sm font-black" style="color:var(--gold)">تولد امروز!</span></div>
+    <p class="text-xs">${soon.map(s=>escapeHtml(s.full_name)).join(' ، ')}</p></div>`;
+}
+
+async function deleteAnnouncement(id) {
+  if(!confirm('حذف شود؟')) return;
+  await db.from('announcements').delete().eq('id', id);
+  announcements = announcements.filter(a=>a.id!==id);
+  renderAnnouncements();
+}
+
+// ==================== STUDENTS ====================
+function renderStudents() {
+  const el=document.getElementById('studentsList');
+  const sel=document.getElementById('paymentStudentSelect');
+  const sE=document.getElementById('searchStudent'); const s=sE?sE.value.toLowerCase():'';
+  const filterCls=document.getElementById('filterClass')?.value||'all';
+  const inClub=studentsInClub();
+  if(sel) sel.innerHTML=inClub.map(x=>`<option value="${x.id}">${escapeHtml(x.full_name)}</option>`).join('');
+  let f=inClub.filter(x=>{
+    if(filterCls!=='all'&&x.age_group!==filterCls) return false;
+    if(!s) return true;
+    return x.full_name.toLowerCase().includes(s)||(x.national_id&&x.national_id.includes(s))||(x.phone&&x.phone.includes(s));
+  });
+  if(!f.length){el.innerHTML='<div class="card p-8 text-center"><i class="fa-solid fa-user-slash text-2xl mb-2" style="color:var(--muted)"></i><p class="text-sm font-bold" style="color:var(--muted)">هنرجویی یافت نشد</p></div>';return;}
+  el.innerHTML=f.map(st=>`
+    <div class="card p-3 flex justify-between items-center gap-2">
+      <div class="flex items-center gap-3 cursor-pointer flex-1 min-w-0" onclick="openStudentProfile(${st.id})">
+        <div class="shrink-0" style="width:44px;height:44px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)"><img src="${getAvatarUrl(st)}" class="w-full h-full object-cover"></div>
+        <div class="min-w-0 flex-1"><p class="font-black text-sm truncate">${escapeHtml(st.full_name)}</p>
+          <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+            <span class="belt-pill" style="${beltStyle(st.belt_rank)}">${st.belt_rank}</span>
+            <span class="status-pill status-${st.status}">${statusLabel(st.status)}</span>
+            ${st.age_group?`<span class="text-[10px] font-semibold" style="color:var(--muted)">${classLabel(st.age_group)}</span>`:''}
+          </div></div>
+      </div>
+      <div class="flex gap-1 shrink-0">
+        ${st.phone||st.parent_phone?`<a href="tel:${st.phone||st.parent_phone}" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(22,163,74,.1); color:#16a34a"><i class="fa-solid fa-phone text-[10px]"></i></a>`:''}
+        <button onclick="openEditStudent(${st.id})" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-pen text-[10px]"></i></button>
+        <button onclick="deleteStudent(${st.id})" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-trash text-[10px]"></i></button>
+      </div>
+    </div>`).join('');
+}
+
+async function compressImage(file, maxSize=400, quality=0.7) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let {width,height}=img;
+        if(width>height){if(width>maxSize){height=height*maxSize/width;width=maxSize;}}
+        else{if(height>maxSize){width=width*maxSize/height;height=maxSize;}}
+        const canvas=document.createElement('canvas');
+        canvas.width=width;canvas.height=height;
+        canvas.getContext('2d').drawImage(img,0,0,width,height);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=reject; img.src=e.target.result;
+    };
+    reader.onerror=reject; reader.readAsDataURL(file);
+  });
+}
+
+async function uploadPhoto(file) {
+  const dataUrl = await compressImage(file);
+  const res = await fetch(dataUrl);
+  const blob = await res.blob();
+  const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+  const { error } = await db.storage.from('student-photos').upload(fileName, blob, { contentType: 'image/jpeg' });
+  if (error) throw error;
+  const { data } = db.storage.from('student-photos').getPublicUrl(fileName);
+  return data.publicUrl;
+}
+
+async function addStudent(e) {
+  e.preventDefault();
+  const f=e.target, btn=f.querySelector('button[type="submit"]'), orig=btn.innerHTML;
+  btn.innerHTML='...'; btn.disabled=true;
+  try {
+    let photo = null;
+    const file = f.photo.files[0];
+    if (file) photo = await uploadPhoto(file);
+    const newSt = {
+      full_name: f.full_name.value, father_name: f.father_name.value||null,
+      national_id: normalizeDigits(f.national_id.value), club: f.club.value,
+      phone: f.phone.value||null, parent_phone: f.parent_phone.value||null,
+      belt_rank: f.belt_rank.value, age_group: f.age_group.value,
+      height: f.height.value||null, weight: f.weight.value||null,
+      birthday: getDate(f,'birthday'),
+      guardian_name: f.guardian_name.value||null, guardian_phone: f.guardian_phone.value||null,
+      emergency_name: f.emergency_name.value||null, emergency_phone: f.emergency_phone.value||null,
+      join_date: getDate(f,'join'), membership_expiry: getDate(f,'expiry'),
+      tkdbank_id: f.tkdbank_id.value||null, status: f.status.value||'active',
+      student_password: f.student_password.value, teacher_notes: f.teacher_notes.value||null,
+      photo: photo
+    };
+    const { data: inserted, error } = await db.from('students').insert(newSt).select().single();
+    if (error) { alert('خطا: '+error.message); return; }
+    // Add belt history + welcome message
+    await db.from('belt_history').insert({ student_id: inserted.id, to_belt: inserted.belt_rank, from_belt: null, date: inserted.join_date||todayShamsi(), exam_notes: 'ثبت‌نام اولیه' });
+    await db.from('messages').insert({ student_id: inserted.id, from_role: 'teacher', text: `سلام ${inserted.full_name} عزیز، به باشگاه تکواندو خوش آمدی! 🥋`, read_by_teacher: true, read_by_student: false });
+    f.reset(); closeModal('addStudentModal');
+    await fetchAllData(); renderAll();
+  } catch(err) { alert('خطا: '+err.message); }
+  finally { btn.innerHTML=orig; btn.disabled=false; }
+}
+
+function openEditStudent(id) {
+  const s=students.find(x=>x.id===id); if(!s) return;
+  const f=document.getElementById('editStudentForm');
+  f.id.value=s.id; f.old_photo.value=s.photo||'';
+  f.full_name.value=s.full_name; f.father_name.value=s.father_name||'';
+  f.national_id.value=s.national_id||''; f.phone.value=s.phone||''; f.parent_phone.value=s.parent_phone||'';
+  f.club.value=s.club||'atlas'; f.belt_rank.value=s.belt_rank; f.age_group.value=s.age_group||'teen';
+  f.height.value=s.height||''; f.weight.value=s.weight||'';
+  setDate(f,'birthday',s.birthday);
+  f.guardian_name.value=s.guardian_name||''; f.guardian_phone.value=s.guardian_phone||'';
+  f.emergency_name.value=s.emergency_name||''; f.emergency_phone.value=s.emergency_phone||'';
+  setDate(f,'join',s.join_date); setDate(f,'expiry',s.membership_expiry);
+  f.tkdbank_id.value=s.tkdbank_id||''; f.status.value=s.status||'active';
+  f.teacher_notes.value=s.teacher_notes||''; f.student_password.value=s.student_password||'';
+  f.photo.value='';
+  openModal('editStudentModal');
+}
+
+document.getElementById('editStudentForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f=e.target, btn=f.querySelector('button[type="submit"]'), orig=btn.innerHTML;
+  btn.innerHTML='...'; btn.disabled=true;
+  try {
+    const id = Number(f.id.value);
+    const st = students.find(x=>x.id===id); if(!st) return;
+    let photo = st.photo;
+    const file = f.photo.files[0];
+    if (file) photo = await uploadPhoto(file);
+    const oldBelt = st.belt_rank;
+    const updates = {
+      full_name: f.full_name.value, father_name: f.father_name.value||null,
+      national_id: normalizeDigits(f.national_id.value)||null, club: f.club.value,
+      phone: f.phone.value||null, parent_phone: f.parent_phone.value||null,
+      belt_rank: f.belt_rank.value, age_group: f.age_group.value,
+      height: f.height.value||null, weight: f.weight.value||null,
+      birthday: getDate(f,'birthday'),
+      guardian_name: f.guardian_name.value||null, guardian_phone: f.guardian_phone.value||null,
+      emergency_name: f.emergency_name.value||null, emergency_phone: f.emergency_phone.value||null,
+      join_date: getDate(f,'join'), membership_expiry: getDate(f,'expiry'),
+      tkdbank_id: f.tkdbank_id.value||null, status: f.status.value||'active',
+      teacher_notes: f.teacher_notes.value||null, student_password: f.student_password.value,
+      photo: photo
+    };
+    const { error } = await db.from('students').update(updates).eq('id', id);
+    if (error) { alert('خطا: '+error.message); return; }
+    if (oldBelt !== updates.belt_rank) {
+      await db.from('belt_history').insert({ student_id: id, from_belt: oldBelt, to_belt: updates.belt_rank, date: todayShamsi(), exam_notes: 'تغییر از پنل ویرایش' });
+    }
+    closeModal('editStudentModal');
+    await fetchAllData(); renderAll();
+  } catch(err) { alert('خطا: '+err.message); }
+  finally { btn.innerHTML=orig; btn.disabled=false; }
+});
+
+async function deleteStudent(id) {
+  if(!confirm('حذف شود؟ تمام سوابق پاک می‌شود.')) return;
+  if(currentChatStudentId===id){currentChatStudentId=null;document.getElementById('chatView')?.classList.add('hidden');document.getElementById('conversationListView')?.classList.remove('hidden');}
+  await db.from('students').delete().eq('id', id);
+  await fetchAllData(); renderAll();
+}
+
+function openStudentProfile(id) {
+  const s=students.find(x=>x.id===id); if(!s) return;
+  currentStudentIdInProfile=id;
+  document.getElementById('profileAvatar').src=getAvatarUrl(s);
+  document.getElementById('profileName').textContent=s.full_name;
+  const be=document.getElementById('profileBelt'); be.textContent=s.belt_rank; be.style.cssText=beltStyle(s.belt_rank)+';border-width:1.5px';
+  document.getElementById('profileFatherName').textContent=s.father_name||'—';
+  document.getElementById('profileNationalId').textContent=s.national_id||'—';
+  document.getElementById('profilePhone').textContent=s.phone||s.parent_phone||'—';
+  document.getElementById('profileBody').textContent=`${s.height||'—'} / ${s.weight||'—'}`;
+  document.getElementById('profileBirthday').textContent=s.birthday||'—';
+  document.getElementById('profileGuardian').textContent=s.guardian_name?`${s.guardian_name} (${s.guardian_phone||'—'})`:'—';
+  document.getElementById('profileEmergency').textContent=s.emergency_name?`${s.emergency_name} (${s.emergency_phone||'—'})`:'—';
+  document.getElementById('profileClass').textContent=classLabel(s.age_group);
+  document.getElementById('profileStatus').innerHTML=`<span class="status-pill status-${s.status}">${statusLabel(s.status)}</span>`;
+  document.getElementById('profileClub').textContent=CLUBS[s.club]||'—';
+  document.getElementById('profileTkdbank').textContent=s.tkdbank_id||'—';
+  const att=attendance.filter(a=>a.student_id===s.id);
+  const p=att.filter(a=>a.status==='حاضر').length, ab=att.filter(a=>a.status==='غایب').length;
+  const tot=p+ab, rate=tot>0?Math.round((p/tot)*100):0;
+  document.getElementById('profileTotalPresent').textContent=p.toLocaleString('fa-IR');
+  document.getElementById('profileAttendanceRate').textContent=rate.toLocaleString('fa-IR')+'%';
+  openModal('studentProfileModal');
+}
+function openEditStudentFromProfile() { closeModal('studentProfileModal'); openEditStudent(currentStudentIdInProfile); }
+
+// ==================== ATTENDANCE ====================
+function updateDateUI() {
+  const ds=activeDate.toLocaleDateString('fa-IR',{year:'numeric',month:'2-digit',day:'2-digit'});
+  const dw=activeDate.toLocaleDateString('fa-IR',{weekday:'long'});
+  document.getElementById('currentDateDisplay').textContent=ds;
+  document.getElementById('currentDayDisplay').textContent=dw;
+  renderAttendance();
+}
+function changeDay(o) { activeDate.setDate(activeDate.getDate()+o); updateDateUI(); }
+
+function renderAttendance() {
+  const el=document.getElementById('attendanceList');
+  const sE=document.getElementById('searchAttendance'); const s=sE?sE.value.toLowerCase():'';
+  const date=document.getElementById('currentDateDisplay').textContent;
+  const inClub=studentsInClub();
+  if(!inClub.length){el.innerHTML='<div class="card p-6 text-center text-sm" style="color:var(--muted)">هنوز هنرجویی در این باشگاه ثبت نشده</div>';return;}
+  const f=inClub.filter(x=>x.full_name.toLowerCase().includes(s));
+  el.innerHTML=f.map(st=>{
+    const rec=attendance.find(a=>a.student_id===st.id&&normalizeDigits(a.date)===normalizeDigits(date));
+    const cur=rec?rec.status:'';
+    return `<div class="card p-3">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <div style="width:28px;height:28px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)"><img src="${getAvatarUrl(st)}" class="w-full h-full object-cover"></div>
+          <span class="font-bold text-sm">${escapeHtml(st.full_name)}</span>
+          <span class="belt-pill" style="${beltStyle(st.belt_rank)}">${st.belt_rank}</span>
+        </div>
+        <span class="text-[10px] font-bold" style="color:${cur==='حاضر'?'#16a34a':cur==='غایب'?'var(--red)':cur==='مرخص'?'var(--gold)':'var(--muted)'}">${cur||'ثبت نشده'}</span>
+      </div>
+      <div class="flex gap-1.5">
+        <button onclick="setAttendance(${st.id},'${date}','حاضر')" class="att-btn hadir ${cur==='حاضر'?'active':''}">✓ حاضر</button>
+        <button onclick="setAttendance(${st.id},'${date}','غایب')" class="att-btn ghayeb ${cur==='غایب'?'active':''}">✗ غایب</button>
+        <button onclick="setAttendance(${st.id},'${date}','مرخص')" class="att-btn morakhkhas ${cur==='مرخص'?'active':''}">🕐 مرخص</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function setAttendance(student_id, date, status) {
+  const ex = attendance.find(a=>a.student_id===student_id&&normalizeDigits(a.date)===normalizeDigits(date));
+  if (ex && ex.status===status) {
+    await db.from('attendance').delete().eq('id', ex.id);
+    attendance = attendance.filter(a=>a.id!==ex.id);
+  } else if (ex) {
+    await db.from('attendance').update({ status }).eq('id', ex.id);
+    ex.status = status;
+  } else {
+    const { data } = await db.from('attendance').insert({ student_id, date, status }).select().single();
+    if (data) attendance.push(data);
+  }
+  renderAttendance();
+}
+
+async function markAllPresent() {
+  const date=document.getElementById('currentDateDisplay').textContent;
+  const inClub=studentsInClub();
+  if(!inClub.length||!confirm('همه هنرجوهای این باشگاه حاضر ثبت شوند؟')) return;
+  const toInsert = [];
+  for (const s of inClub) {
+    const ex = attendance.find(a=>a.student_id===s.id&&normalizeDigits(a.date)===normalizeDigits(date));
+    if (ex) { if (ex.status!=='حاضر') { await db.from('attendance').update({status:'حاضر'}).eq('id',ex.id); ex.status='حاضر'; } }
+    else toInsert.push({ student_id:s.id, date, status:'حاضر' });
+  }
+  if (toInsert.length) {
+    const { data } = await db.from('attendance').insert(toInsert).select();
+    if (data) attendance.push(...data);
+  }
+  renderAttendance();
+}
+
+// ==================== PAYMENTS ====================
+function renderPayments() {
+  const el=document.getElementById('paymentsList');
+  const fE=document.getElementById('paymentFilter'); const f=fE?fE.value:'all';
+  const inClub=paymentsInClub();
+  let inc=0,debt=0;
+  inClub.forEach(p=>{if(p.status==='پرداخت شده')inc+=Number(p.amount);else debt+=Number(p.amount);});
+  document.getElementById('totalIncome').textContent=toman(inc)+' ت';
+  document.getElementById('totalDebt').textContent=toman(debt)+' ت';
+  let list=inClub.slice();
+  if(f==='unpaid')list=list.filter(p=>p.status==='پرداخت نشده');
+  if(f==='paid')list=list.filter(p=>p.status==='پرداخت شده');
+  if(!list.length){el.innerHTML='<div class="card p-6 text-center text-sm" style="color:var(--muted)">موردی یافت نشد</div>';return;}
+  el.innerHTML=list.map(p=>{
+    const st=students.find(s=>s.id===p.student_id);
+    return `<div class="card p-3 flex justify-between items-center gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.status==='پرداخت شده'?'#16a34a':'var(--red)'}"></span>
+        <div class="min-w-0"><p class="font-black text-sm truncate">${escapeHtml(st?.full_name||'—')}</p><p class="text-[10px] num font-semibold mt-0.5" style="color:var(--muted)">${p.for_month} · ${toman(p.amount)} ت</p></div>
+      </div>
+      <div class="flex gap-1 shrink-0">
+        <button onclick="openEditPayment(${p.id})" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-pen text-[10px]"></i></button>
+        <button onclick="deletePayment(${p.id})" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-trash text-[10px]"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function addPayment(e) {
+  e.preventDefault();
+  const f=e.target, btn=f.querySelector('button[type="submit"]'), orig=btn.innerHTML;
+  if(!f.student_id.value){alert('ابتدا هنرجو اضافه کنید');return;}
+  btn.innerHTML='...'; btn.disabled=true;
+  try {
+    const { error } = await db.from('payments').insert({
+      student_id: Number(f.student_id.value), amount: Number(f.amount.value),
+      for_month: f.for_month.value, due_date: f.due_date.value||null, status: f.status.value,
+      paid_at: f.status.value==='پرداخت شده' ? new Date().toISOString() : null
+    });
+    if(error){alert('خطا: '+error.message);return;}
+    f.reset(); closeModal('addPaymentModal');
+    await fetchAllData(); renderAll();
+  } catch(err){alert('خطا: '+err.message);}
+  finally { btn.innerHTML=orig; btn.disabled=false; }
+}
+
+function openEditPayment(id) {
+  const p=payments.find(x=>x.id===id); if(!p) return;
+  const f=document.getElementById('editPaymentForm');
+  f.id.value=p.id;
+  f.student_id.innerHTML=studentsInClub().map(s=>`<option value="${s.id}" ${s.id===p.student_id?'selected':''}>${escapeHtml(s.full_name)}</option>`).join('');
+  f.amount.value=p.amount; f.for_month.value=p.for_month;
+  f.due_date.value=p.due_date||''; f.status.value=p.status;
+  openModal('editPaymentModal');
+}
+
+document.getElementById('editPaymentForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f=e.target;
+  const id=Number(f.id.value);
+  const p=payments.find(x=>x.id===id); if(!p) return;
+  const updates = {
+    student_id: Number(f.student_id.value), amount: Number(f.amount.value),
+    for_month: f.for_month.value, due_date: f.due_date.value||null, status: f.status.value
+  };
+  if (updates.status==='پرداخت شده' && !p.paid_at) updates.paid_at = new Date().toISOString();
+  const { error } = await db.from('payments').update(updates).eq('id', id);
+  if(error){alert('خطا: '+error.message);return;}
+  closeModal('editPaymentModal');
+  await fetchAllData(); renderAll();
+});
+
+async function deletePayment(id) {
+  if(!confirm('حذف شود؟')) return;
+  await db.from('payments').delete().eq('id', id);
+  await fetchAllData(); renderAll();
+}
+
+// ==================== COMPETITIONS ====================
+function renderCompetitions() {
+  const el=document.getElementById('competitionsList'); if(!el) return;
+  const inClub=competitionsInClub();
+  if(!inClub.length){el.innerHTML='<div class="card p-8 text-center"><i class="fa-solid fa-trophy text-2xl mb-2" style="color:var(--muted)"></i><p class="text-sm font-bold" style="color:var(--muted)">مسابقه‌ای در این باشگاه ثبت نشده</p></div>';return;}
+  el.innerHTML=inClub.map(c=>{
+    const st=students.find(s=>s.id===c.student_id);
+    const medalLabel=c.medal==='gold'?'🥇 طلا':c.medal==='silver'?'🥈 نقره':c.medal==='bronze'?'🥉 برنز':'شرکت';
+    const medalCls=c.medal==='gold'?'medal-gold':c.medal==='silver'?'medal-silver':c.medal==='bronze'?'medal-bronze':'medal-none';
+    return `<div class="card p-3">
+      <div class="flex justify-between items-start gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)"><img src="${st?getAvatarUrl(st):''}" class="w-full h-full object-cover"></div>
+          <div><p class="font-black text-sm">${escapeHtml(st?.full_name||'—')}</p><p class="text-[10px]" style="color:var(--muted)">${escapeHtml(c.title)}</p></div>
+        </div>
+        <span class="medal ${medalCls}">${medalLabel}</span>
+      </div>
+      <div class="flex items-center gap-2 text-[10px] flex-wrap" style="color:var(--muted)">
+        ${c.comp_date?`<span><i class="fa-regular fa-calendar"></i> ${c.comp_date}</span>`:''}
+        ${c.location?`<span><i class="fa-solid fa-location-dot"></i> ${escapeHtml(c.location)}</span>`:''}
+        ${c.category?`<span>${escapeHtml(c.category)}</span>`:''}
+      </div>
+      <div class="flex gap-1 mt-2">
+        <button onclick="openEditCompetition(${c.id})" class="flex-1 text-[10px] py-1.5 rounded-md" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-pen"></i></button>
+        <button onclick="deleteCompetition(${c.id})" class="flex-1 text-[10px] py-1.5 rounded-md" style="background:rgba(193,18,31,.1); color:var(--red)"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openAddCompetition() {
+  if(!studentsInClub().length){alert('ابتدا هنرجو اضافه کنید');return;}
+  const f=document.getElementById('addCompetitionForm'); f.reset(); f.id.value='';
+  document.getElementById('competitionStudentSelect').innerHTML=studentsInClub().map(s=>`<option value="${s.id}">${escapeHtml(s.full_name)}</option>`).join('');
+  openModal('addCompetitionModal');
+}
+function openAddCompetitionForStudent() {
+  closeModal('studentProfileModal');
+  const f=document.getElementById('addCompetitionForm'); f.reset(); f.id.value='';
+  document.getElementById('competitionStudentSelect').innerHTML=studentsInClub().map(s=>`<option value="${s.id}" ${s.id===currentStudentIdInProfile?'selected':''}>${escapeHtml(s.full_name)}</option>`).join('');
+  openModal('addCompetitionModal');
+}
+function openEditCompetition(id) {
+  const c=competitions.find(x=>x.id===id); if(!c) return;
+  const f=document.getElementById('addCompetitionForm');
+  f.id.value=c.id;
+  f.student_id.innerHTML=studentsInClub().map(s=>`<option value="${s.id}" ${s.id===c.student_id?'selected':''}>${escapeHtml(s.full_name)}</option>`).join('');
+  f.title.value=c.title; setDate(f,'comp',c.comp_date);
+  f.location.value=c.location||''; f.medal.value=c.medal||'none';
+  f.category.value=c.category||''; f.notes.value=c.notes||'';
+  openModal('addCompetitionModal');
+}
+
+document.getElementById('addCompetitionForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f=e.target;
+  if(!f.student_id.value){alert('ابتدا هنرجو اضافه کنید');return;}
+  const id=f.id.value;
+  const data = {
+    student_id: Number(f.student_id.value), title: f.title.value,
+    comp_date: getDate(f,'comp'), location: f.location.value||null,
+    medal: f.medal.value, category: f.category.value||null, notes: f.notes.value||null
+  };
+  const { error } = id
+    ? await db.from('competitions').update(data).eq('id', Number(id))
+    : await db.from('competitions').insert(data);
+  if(error){alert('خطا: '+error.message);return;}
+  f.reset(); closeModal('addCompetitionModal');
+  await fetchAllData(); renderAll();
+});
+
+async function deleteCompetition(id) {
+  if(!confirm('حذف شود؟')) return;
+  await db.from('competitions').delete().eq('id', id);
+  await fetchAllData(); renderAll();
+}
+
+// ==================== BELT PROMOTION ====================
+function openPromoteBeltModal() {
+  closeModal('studentProfileModal');
+  const s=students.find(x=>x.id===currentStudentIdInProfile); if(!s) return;
+  const f=document.getElementById('promoteBeltForm');
+  f.id.value=s.id; f.new_belt.value=s.belt_rank; f.exam_results.value=s.exam_results||'';
+  const today=todayShamsi().split('/');
+  f.exam_year.value=today[0]||''; f.exam_month.value=today[1]||''; f.exam_day.value=today[2]||'';
+  openModal('promoteBeltModal');
+}
+
+document.getElementById('promoteBeltForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f=e.target;
+  const id=Number(f.id.value);
+  const s=students.find(x=>x.id===id); if(!s) return;
+  const oldBelt=s.belt_rank;
+  const newBelt=f.new_belt.value;
+  const { error } = await db.from('students').update({ belt_rank: newBelt, exam_results: f.exam_results.value }).eq('id', id);
+  if(error){alert('خطا: '+error.message);return;}
+  if(oldBelt!==newBelt){
+    await db.from('belt_history').insert({ student_id: id, from_belt: oldBelt, to_belt: newBelt, date: getDate(f,'exam')||todayShamsi(), exam_notes: f.exam_results.value||'' });
+  }
+  closeModal('promoteBeltModal');
+  await fetchAllData(); renderAll();
+  showBeltPromotionCelebration(s.full_name, newBelt);
+});
+
+function showBeltPromotionCelebration(name, belt) {
+  const colors=['#c1121f','#ca8a04','#fbbf24','#ffffff','#171717'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    const size=6+Math.random()*8;
+    c.style.cssText=`position:fixed;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}vw;top:-20px;z-index:200;pointer-events:none;transition:transform 2.2s linear,opacity 2.2s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(c);
+    setTimeout(()=>{c.style.transform=`translateY(${window.innerHeight}px) rotate(${Math.random()*720}deg)`;c.style.opacity='0';},50+Math.random()*400);
+    setTimeout(()=>c.remove(),2800);
+  }
+  setTimeout(()=>alert(`🏆 تبریک!\n${name} به کمربند ${belt} ارتقا یافت`),400);
+}
+
+// ==================== MESSAGES ====================
+function renderConversationList() {
+  const el=document.getElementById('conversationList'); if(!el) return;
+  const inClub=studentsInClub();
+  const withMsgs=inClub.map(st=>{
+    const msgs=messages.filter(m=>m.student_id===st.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+    const latest=msgs[msgs.length-1];
+    const unread=msgs.filter(m=>m.from_role==='student'&&!m.read_by_teacher).length;
+    return {student:st,latest,unread};
+  }).filter(x=>x.latest).sort((a,b)=>new Date(b.latest.created_at)-new Date(a.latest.created_at));
+
+  if(!withMsgs.length){
+    el.innerHTML='<div class="card p-8 text-center"><i class="fa-solid fa-comments text-2xl mb-2" style="color:var(--muted)"></i><p class="text-sm font-bold" style="color:var(--muted)">هنوز پیامی وجود ندارد</p><p class="text-xs mt-1" style="color:var(--muted)">با افزودن هنرجو، پیام خوش‌آمد خودکار ارسال می‌شود</p></div>';
+    return;
+  }
+  el.innerHTML=withMsgs.map(({student,latest,unread})=>`
+    <div class="card p-3 flex items-center gap-3 cursor-pointer chat-conv ${unread>0?'chat-unread':''}" onclick="openChatWithStudent(${student.id})">
+      <div class="shrink-0" style="width:44px;height:44px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)"><img src="${getAvatarUrl(student)}" class="w-full h-full object-cover"></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-black text-sm truncate chat-conv-name">${escapeHtml(student.full_name)}</span>
+          <span class="text-[9px] num" style="color:var(--muted)">${formatTime(latest.created_at)}</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 mt-0.5">
+          <span class="text-[11px] truncate" style="color:var(--muted)">${latest.from_role==='teacher'?'شما: ':''}${escapeHtml(latest.text)}</span>
+          ${unread>0?'<span class="unread-dot"></span>':''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function updateMessagesBadge() {
+  if(currentStudent) return;
+  const unread=messagesInClub().filter(m=>m.from_role==='student'&&!m.read_by_teacher).length;
+  const badge=document.getElementById('messagesBadge');
+  if(badge){ if(unread>0){badge.textContent=unread;badge.style.display='flex';}else{badge.style.display='none';} }
+}
+
+async function openChatWithStudent(studentId) {
+  const s=students.find(x=>x.id===studentId); if(!s) return;
+  currentChatStudentId=studentId;
+  closeModal('studentProfileModal');
+  // Mark as read
+  const unreadIds = messages.filter(m=>m.student_id===studentId&&m.from_role==='student'&&!m.read_by_teacher).map(m=>m.id);
+  if (unreadIds.length) {
+    await db.from('messages').update({ read_by_teacher: true }).in('id', unreadIds);
+    messages.forEach(m=>{ if (unreadIds.includes(m.id)) m.read_by_teacher = true; });
+  }
+  document.getElementById('chatAvatar').src=getAvatarUrl(s);
+  document.getElementById('chatName').textContent=s.full_name;
+  document.getElementById('chatBelt').textContent=s.belt_rank+' · '+classLabel(s.age_group);
+  document.getElementById('conversationListView').classList.add('hidden');
+  document.getElementById('chatView').classList.remove('hidden');
+  showTab('messages');
+  renderChatMessages();
+  updateMessagesBadge();
+}
+
+function closeChatView() {
+  currentChatStudentId=null;
+  document.getElementById('chatView').classList.add('hidden');
+  document.getElementById('conversationListView').classList.remove('hidden');
+  renderConversationList();
+  updateMessagesBadge();
+}
+
+function renderChatMessages() {
+  const el=document.getElementById('chatMessages'); if(!el) return;
+  const msgs=messages.filter(m=>m.student_id===currentChatStudentId).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  if(!msgs.length){el.innerHTML='<div class="text-center text-xs py-6" style="color:var(--muted)">شروع مکالمه...</div>';return;}
+  el.innerHTML=msgs.map(m=>{
+    const isMe=m.from_role==='teacher';
+    return `<div class="flex ${isMe?'justify-start':'justify-end'}">
+      <div class="chat-bubble ${isMe?'chat-me':'chat-other'}">${escapeHtml(m.text)}<div class="chat-time">${formatTime(m.created_at)}</div></div>
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+async function sendMessage(e) {
+  e.preventDefault();
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text||!currentChatStudentId) return;
+  input.value='';
+  const { data, error } = await db.from('messages').insert({ student_id: currentChatStudentId, from_role: 'teacher', text, read_by_teacher: true, read_by_student: false }).select().single();
+  if (error) { alert('خطا: '+error.message); return; }
+  // Optimistic update (real-time will also fire)
+  if (data && !messages.find(m=>m.id===data.id)) messages.push(data);
+  renderChatMessages();
+}
+
+function updateStudentChatUI() {
+  if(!currentStudent) return;
+  const msgs=messages.filter(m=>m.student_id===currentStudent.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const latest=msgs[msgs.length-1];
+  const unread=msgs.filter(m=>m.from_role==='teacher'&&!m.read_by_student).length;
+  const preview=document.getElementById('studentChatPreview');
+  if(preview) preview.textContent = latest ? (latest.from_role==='teacher'?'استاد: ':'شما: ')+latest.text : 'هنوز پیامی نیست';
+  const badge=document.getElementById('studentChatBadge');
+  if(badge){ if(unread>0){badge.textContent=unread;badge.style.display='flex';}else{badge.style.display='none';} }
+}
+
+async function openStudentChat() {
+  if(!currentStudent) return;
+  const unreadIds=messages.filter(m=>m.student_id===currentStudent.id&&m.from_role==='teacher'&&!m.read_by_student).map(m=>m.id);
+  if(unreadIds.length){
+    await db.from('messages').update({read_by_student:true}).in('id',unreadIds);
+    messages.forEach(m=>{if(unreadIds.includes(m.id))m.read_by_student=true;});
+  }
+  renderStudentChatMessages();
+  updateStudentChatUI();
+  openModal('studentChatModal');
+}
+
+function renderStudentChatMessages() {
+  const el=document.getElementById('studentChatMessages'); if(!el) return;
+  const msgs=messages.filter(m=>m.student_id===currentStudent.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  if(!msgs.length){el.innerHTML='<div class="text-center text-xs py-6" style="color:var(--muted)">هنوز پیامی نیست</div>';return;}
+  el.innerHTML=msgs.map(m=>{
+    const isMe=m.from_role==='student';
+    return `<div class="flex ${isMe?'justify-start':'justify-end'}">
+      <div class="chat-bubble ${isMe?'chat-me':'chat-other'}">${escapeHtml(m.text)}<div class="chat-time">${formatTime(m.created_at)}</div></div>
+    </div>`;
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+async function sendStudentMessage(e) {
+  e.preventDefault();
+  if(!currentStudent) return;
+  const input=document.getElementById('studentChatInput');
+  const text=input.value.trim();
+  if(!text) return;
+  input.value='';
+  const { data, error } = await db.from('messages').insert({ student_id: currentStudent.id, from_role: 'student', text, read_by_teacher: false, read_by_student: true }).select().single();
+  if(error){alert('خطا: '+error.message);return;}
+  if(data && !messages.find(m=>m.id===data.id)) messages.push(data);
+  renderStudentChatMessages();
+  updateStudentChatUI();
+}
+
+// ==================== STUDENT DASHBOARD ====================
+function loadStudentDashboard() {
+  if(!currentStudent) return;
+  const st=currentStudent;
+  document.getElementById('studentWelcomeName').textContent=st.full_name;
+  document.getElementById('studentWelcomeBelt').textContent=st.belt_rank;
+  const pill=document.querySelector('#studentWelcomeBeltWrap .belt-pill');
+  pill.style.cssText=beltStyle(st.belt_rank)+';border-width:1.5px';
+  document.getElementById('studentAvatar').src=getAvatarUrl(st);
+  document.getElementById('studentTeacherNotes').textContent=st.teacher_notes||'استاد هنوز یادداشتی ثبت نکرده است.';
+  document.getElementById('studentCurrentBelt').textContent=st.belt_rank;
+
+  const ci=beltRank(st.belt_rank);
+  const next=BELTS[ci+1]||'بالاترین درجه';
+  document.getElementById('studentNextBeltText').textContent=ci<BELTS.length-1?`تا کمربند ${next}`:'بالاترین درجه رسیده‌اید';
+  const percent=ci>=0?(ci/(BELTS.length-1))*100:0;
+  document.getElementById('studentRingPercent').textContent=Math.round(percent).toLocaleString('fa-IR')+'%';
+  const ring=document.getElementById('studentBeltRing');
+  const circ=2*Math.PI*42;
+  const offset=circ-(percent/100)*circ;
+  const beltColor=beltPalette[st.belt_rank]?.bg||'#ffffff';
+  ring.style.stroke=beltColor==='#ffffff'?'#111111':beltColor;
+  ring.style.color=beltColor==='#ffffff'?'#111111':beltColor;
+  setTimeout(()=>{ring.style.strokeDashoffset=offset;},100);
+  document.getElementById('studentRingBelt').textContent=beltPalette[st.belt_rank]?.emoji||'🥋';
+
+  const att=attendance.filter(a=>a.student_id===st.id);
+  document.getElementById('studentAbsences').textContent=att.filter(a=>a.status==='غایب').length.toLocaleString('fa-IR');
+  const aL=document.getElementById('studentAttendanceList');
+  if(!att.length) aL.innerHTML='<p class="text-xs py-2" style="color:var(--muted)">سابقه‌ای ثبت نشده</p>';
+  else aL.innerHTML=att.slice(0,10).map(a=>`
+    <div class="flex justify-between items-center py-2 text-xs" style="border-bottom:1px solid var(--line)">
+      <span class="num font-bold" style="color:var(--muted)" dir="ltr">${a.date}</span>
+      <span class="belt-pill" style="background:${a.status==='حاضر'?'rgba(34,197,94,.1)':a.status==='غایب'?'rgba(193,18,31,.1)':'rgba(202,138,4,.1)'}; color:${a.status==='حاضر'?'#16a34a':a.status==='غایب'?'var(--red)':'var(--gold)'}; border-color:${a.status==='حاضر'?'rgba(34,197,94,.2)':a.status==='غایب'?'rgba(193,18,31,.2)':'rgba(202,138,4,.2)'}">${a.status}</span>
+    </div>`).join('');
+
+  const pay=payments.filter(p=>p.student_id===st.id);
+  let td=0; pay.forEach(p=>{if(p.status==='پرداخت نشده')td+=Number(p.amount);});
+  document.getElementById('studentDebt').textContent=toman(td)+' ت';
+  const pL=document.getElementById('studentPaymentsList');
+  if(!pay.length) pL.innerHTML='<p class="text-xs py-2" style="color:var(--muted)">پرداختی ثبت نشده</p>';
+  else pL.innerHTML=pay.map(p=>`
+    <div class="flex justify-between items-center py-2 text-xs" style="border-bottom:1px solid var(--line)">
+      <div><span class="font-bold num">${p.for_month}</span> <span class="num mr-1" style="color:var(--muted)">${toman(p.amount)}</span></div>
+      <span class="belt-pill" style="background:${p.status==='پرداخت شده'?'rgba(34,197,94,.1)':'rgba(193,18,31,.1)'}; color:${p.status==='پرداخت شده'?'#16a34a':'var(--red)'}; border-color:${p.status==='پرداخت شده'?'rgba(34,197,94,.2)':'rgba(193,18,31,.2)'}">${p.status}</span>
+    </div>`).join('');
+
+  const bh=beltHistory.filter(b=>b.student_id===st.id);
+  const bhL=document.getElementById('studentBeltHistory');
+  if(!bh.length) bhL.innerHTML='<p class="text-xs py-2" style="color:var(--muted)">سابقه‌ای ثبت نشده</p>';
+  else bhL.innerHTML=bh.map(b=>`
+    <div class="flex justify-between items-center py-2 text-xs" style="border-bottom:1px solid var(--line)">
+      <div class="flex items-center gap-2">
+        <span class="belt-pill" style="${beltStyle(b.to_belt)}">${b.to_belt}</span>
+        ${b.from_belt?`<span class="text-[10px]" style="color:var(--muted)">از ${b.from_belt}</span>`:''}
+      </div>
+      <span class="num font-bold" style="color:var(--muted)" dir="ltr">${b.date||'—'}</span>
+    </div>`).join('');
+
+  const comp=competitions.filter(c=>c.student_id===st.id);
+  const cL=document.getElementById('studentCompetitions');
+  if(!comp.length) cL.innerHTML='<p class="text-xs py-2" style="color:var(--muted)">مسابقه‌ای ثبت نشده</p>';
+  else cL.innerHTML=comp.map(c=>{
+    const medalLabel=c.medal==='gold'?'🥇 طلا':c.medal==='silver'?'🥈 نقره':c.medal==='bronze'?'🥉 برنز':'شرکت';
+    const medalCls=c.medal==='gold'?'medal-gold':c.medal==='silver'?'medal-silver':c.medal==='bronze'?'medal-bronze':'medal-none';
+    return `<div class="flex justify-between items-center py-2 text-xs" style="border-bottom:1px solid var(--line)">
+      <div class="min-w-0"><div class="font-bold truncate">${escapeHtml(c.title)}</div><div class="text-[10px] num" style="color:var(--muted)">${c.comp_date||''}</div></div>
+      <span class="medal ${medalCls}">${medalLabel}</span></div>`;
+  }).join('');
+
+  const ann=announcements.filter(a=>{
+    if(a.club&&a.club!=='all'&&a.club!==st.club) return false;
+    if(a.audience&&a.audience!=='all'&&a.audience!==st.age_group) return false;
+    return true;
+  }).slice(0,3);
+  const anL=document.getElementById('studentAnnouncements');
+  if(!ann.length) anL.innerHTML='';
+  else anL.innerHTML=ann.map(a=>`
+    <div class="announce-card card p-3 mb-2">
+      <div class="flex items-center gap-2 mb-1">${a.important?'<i class="fa-solid fa-bullhorn text-xs" style="color:var(--red)"></i>':'<i class="fa-solid fa-circle-info text-xs" style="color:var(--gold)"></i>'}<span class="text-sm font-black">${escapeHtml(a.title)}</span></div>
+      <p class="text-xs leading-relaxed" style="color:var(--muted)">${escapeHtml(a.body)}</p>
+    </div>`).join('');
+
+  updateStudentChatUI();
+}
+
+// ==================== SETTINGS ====================
+async function openSettingsModal() {
+  await loadSettings();
+  document.getElementById('defaultFeeInput').value = settings.default_fee || '';
+  openModal('settingsModal');
+}
+async function saveSettings() {
+  const fee = document.getElementById('defaultFeeInput').value;
+  const { error } = await db.from('settings').update({ default_fee: fee, updated_at: new Date().toISOString() }).eq('id', 1);
+  if (error) { alert('خطا: '+error.message); return; }
+  settings.default_fee = fee;
+  closeModal('settingsModal'); alert('ذخیره شد');
+}
+function openSupportModal() { closeModal('settingsModal'); openModal('supportModal'); }
+function exportAllData() {
+  const dump = { students, payments, attendance, announcements, competitions, beltHistory, messages };
+  const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+  const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = `dojang_backup_${Date.now()}.json`; l.click();
+}
+
+// ==================== TABS ====================
+function showTab(name) {
+  currentTab=name;
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));
+  const t=document.getElementById('tab-'+name); if(t) t.classList.remove('hidden');
+  const titles={dashboard:'داشبورد',students:'هنرجوها',attendance:'حضور و غیاب',payments:'شهریه',messages:'پیام‌ها',competitions:'مسابقات'};
+  document.getElementById('headerTitle').textContent=titles[name];
+  document.querySelectorAll('.nav-item').forEach(b=>{ if(b.dataset.tab===name)b.classList.add('active');else b.classList.remove('active'); });
+  const fab=document.getElementById('fabBtn');
+  if(fab){ if(name==='attendance'||name==='dashboard'||name==='competitions'||name==='messages')fab.classList.add('hidden');else fab.classList.remove('hidden'); }
+  if(name==='messages'){ if(currentChatStudentId===null) renderConversationList(); updateMessagesBadge(); }
+  if(name==='students') renderStudents();
+  if(name==='attendance') renderAttendance();
+  if(name==='payments') renderPayments();
+  if(name==='competitions') renderCompetitions();
+  if(name==='dashboard') renderDashboard();
+}
+
+function openFabAction() {
+  if(currentTab==='students') openModal('addStudentModal');
+  else if(currentTab==='payments'){ if(studentsInClub().length===0){alert('ابتدا هنرجو اضافه کنید');return;} openModal('addPaymentModal'); }
+}
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  try {
+    document.getElementById('addStudentForm')?.addEventListener('submit', addStudent);
+    document.getElementById('addPaymentForm')?.addEventListener('submit', addPayment);
+    document.getElementById('addAnnouncementForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const { error } = await db.from('announcements').insert({
+        title: f.title.value, body: f.body.value, club: f.club.value,
+        audience: f.audience.value, important: f.important.checked, date: todayShamsi()
+      });
+      if (error) { alert('خطا: '+error.message); return; }
+      f.reset(); closeModal('addAnnouncementModal');
+      await fetchAllData(); renderAnnouncements();
+    });
+
+    setTimeout(async () => {
+      document.getElementById('loadingScreen').style.opacity = '0';
+      setTimeout(()=>document.getElementById('loadingScreen').style.display='none',500);
+      // Restore session
+      const { data: session } = await db.auth.getSession();
+      if (session?.session) {
+        if (session.session.user.is_anonymous) {
+          // Fetch student
+          await fetchAllData();
+          currentStudent = students[0];
+          if (currentStudent) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('studentDashboard').classList.remove('hidden');
+            loadStudentDashboard();
+            setupRealtime();
+          }
+        } else {
+          await enterTeacherPanel();
+        }
+      }
+    }, 500);
+  } catch(e) { console.error(e); }
+});
+</script>
+</body>
+</html>
 
