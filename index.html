@@ -122,34 +122,17 @@
         </div>
 
         <div id="teacherLoginForm" class="space-y-3">
-          <div>
-            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">شماره موبایل استاد</label>
-            <input id="loginPhone" type="tel" placeholder="09123456789" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none num" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+            <div>
+              <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">ایمیل استاد</label>
+              <input id="loginEmail" type="email" placeholder="teacher@example.com" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور</label>
+              <input id="loginPassword" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
+            </div>
+            <button onclick="teacherLogin()" id="teacherLoginBtn" class="btn-primary w-full mt-1">ورود به پنل</button>
           </div>
-          <div>
-            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور</label>
-            <input id="loginPassword" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
-          </div>
-          <button onclick="teacherLogin()" id="teacherLoginBtn" class="btn-primary w-full mt-1">ورود به پنل</button>
-          <p class="text-center text-[11px] text-white/50">اولین بار استاد هستید؟ <button onclick="showSignupForm()" class="font-bold text-white/80 underline">ثبت‌نام</button></p>
-        </div>
 
-        <div id="teacherSignupForm" class="hidden space-y-3">
-          <div>
-            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">شماره موبایل (نام کاربری)</label>
-            <input id="signupPhone" type="tel" placeholder="09123456789" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none num" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">رمز عبور (حداقل ۶ کاراکتر)</label>
-            <input id="signupPassword" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-white/50 tracking-widest mb-1.5 pr-1">تکرار رمز</label>
-            <input id="signupPassword2" type="password" placeholder="••••••••" class="w-full rounded-xl px-4 py-3 text-sm text-white outline-none" style="background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.1)" dir="ltr">
-          </div>
-          <button onclick="teacherSignup()" id="teacherSignupBtn" class="btn-primary w-full mt-1">ثبت‌نام استاد</button>
-          <p class="text-center text-[11px] text-white/50">قبلاً ثبت‌نام کردید؟ <button onclick="showLoginForm()" class="font-bold text-white/80 underline">ورود</button></p>
-        </div>
 
         <div id="studentLoginForm" class="hidden space-y-3">
           <div>
@@ -177,7 +160,7 @@
         <button onclick="setGuideTab('student')" id="guideStudentTab" class="guide-tab">هنرجو</button>
       </div>
       <div id="guideTeacherContent">
-        <div class="guide-step"><span class="guide-step-num">۱</span><span>اولین بار <b class="text-white">ثبت‌نام</b> کنید، بعد با <b class="text-white">شماره موبایل</b> وارد شوید</span></div>
+        <div class="guide-step"><span class="guide-step-num">۱</span><span>با <b class="text-white">ایمیل</b> و رمز عبور وارد شوید</span></div>
         <div class="guide-step"><span class="guide-step-num">۲</span><span>باشگاه رو از بالای صفحه انتخاب کنید: <b class="text-white">اطلس</b> یا <b class="text-white">حسن‌آباد</b></span></div>
         <div class="guide-step"><span class="guide-step-num">۳</span><span>از تب <b class="text-white">هنرجوها</b> هنرجوی جدید اضافه کنید</span></div>
         <div class="guide-step"><span class="guide-step-num">۴</span><span>حضور و غیاب رو از تب <b class="text-white">حضور</b> ثبت کنید</span></div>
@@ -415,9 +398,9 @@
 <div id="supportModal" class="modal"><div class="modal-content">
   <div class="flex justify-between items-center mb-4"><h2 class="text-lg font-black">پشتیبانی و تماس با ما</h2><button onclick="closeModal('supportModal')" class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:var(--paper-2); color:var(--muted)"><i class="fa-solid fa-xmark text-sm"></i></button></div>
   <div class="space-y-2">
-    <a href="tel:09123456789" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(22,163,74,.1); color:#16a34a"><i class="fa-solid fa-phone"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">تلفن پشتیبانی</div><div class="font-black">۰۹۱۲۳۴۵۶۷۸۹</div></div></a>
-    <a href="https://wa.me/989123456789" target="_blank" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(37,211,102,.1); color:#25d366"><i class="fa-brands fa-whatsapp"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">واتساپ</div><div class="font-black">پیام در واتساپ</div></div></a>
-    <a href="mailto:support@example.com" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(202,138,4,.1); color:var(--gold)"><i class="fa-solid fa-envelope"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">ایمیل</div><div class="font-black" dir="ltr">support@example.com</div></div></a>
+    <a href="tel:+989932691658" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(22,163,74,.1); color:#16a34a"><i class="fa-solid fa-phone"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">تلفن پشتیبانی</div><div class="font-black">09932691658</div></div></a>
+    <a href="https://wa.me/989932691658" target="_blank" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(37,211,102,.1); color:#25d366"><i class="fa-brands fa-whatsapp"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">واتساپ</div><div class="font-black">پیام در واتساپ</div></div></a>
+    <a href="mailto:ali.maleeki1388@gmail.com" class="card p-4 flex items-center gap-3"><div class="stat-icon" style="background:rgba(202,138,4,.1); color:var(--gold)"><i class="fa-solid fa-envelope"></i></div><div><div class="text-xs font-bold" style="color:var(--muted)">ایمیل</div><div class="font-black" dir="ltr">ali.maleeki1388@gmail.com</div></div></a>
   </div>
 </div></div>
 
@@ -606,7 +589,7 @@ function normalizeDigits(s) {
   if (!s) return '';
   return String(s).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 }
-function phoneToEmail(phone) { return normalizeDigits(phone).replace(/[^0-9]/g,'') + '@dojang.local'; }
+
 function getDate(form, prefix) {
   const y = (form[prefix+'_year']?.value||'').trim();
   const m = (form[prefix+'_month']?.value||'').trim();
@@ -644,13 +627,21 @@ function closeModal(id) { const m=document.getElementById(id); if(m){m.classList
 // ==================== AUTH ====================
 function setLoginMode(mode) {
   const tT=document.getElementById('tabTeacher'),sT=document.getElementById('tabStudent');
-  const tF=document.getElementById('teacherLoginForm'),sF=document.getElementById('studentLoginForm'),sf=document.getElementById('teacherSignupForm');
+  const tF=document.getElementById('teacherLoginForm'),sF=document.getElementById('studentLoginForm');
   document.getElementById('loginError').textContent='';
-  if(mode==='teacher'){tT.style.cssText='background:var(--red);color:white';sT.style.cssText='color:rgba(255,255,255,.5)';tF.classList.remove('hidden');sF.classList.add('hidden');sf.classList.add('hidden');}
-  else{sT.style.cssText='background:var(--red);color:white';tT.style.cssText='color:rgba(255,255,255,.5)';sF.classList.remove('hidden');tF.classList.add('hidden');sf.classList.add('hidden');}
+  if(mode==='teacher'){
+    tT.style.cssText='background:var(--red);color:white';
+    sT.style.cssText='color:rgba(255,255,255,.5)';
+    tF.classList.remove('hidden');
+    sF.classList.add('hidden');
+  } else {
+    sT.style.cssText='background:var(--red);color:white';
+    tT.style.cssText='color:rgba(255,255,255,.5)';
+    sF.classList.remove('hidden');
+    tF.classList.add('hidden');
+  }
 }
-function showSignupForm() { document.getElementById('teacherLoginForm').classList.add('hidden'); document.getElementById('teacherSignupForm').classList.remove('hidden'); document.getElementById('loginError').textContent=''; }
-function showLoginForm() { document.getElementById('teacherSignupForm').classList.add('hidden'); document.getElementById('teacherLoginForm').classList.remove('hidden'); document.getElementById('loginError').textContent=''; }
+
 function setGuideTab(mode) {
   document.getElementById('guideTeacherTab').classList.toggle('active',mode==='teacher');
   document.getElementById('guideStudentTab').classList.toggle('active',mode==='student');
@@ -658,46 +649,20 @@ function setGuideTab(mode) {
   document.getElementById('guideStudentContent').classList.toggle('hidden',mode!=='student');
 }
 
-async function teacherSignup() {
-  const phone = normalizeDigits(document.getElementById('signupPhone').value.trim().replace(/[\s-]/g,''));
-  const p1 = document.getElementById('signupPassword').value;
-  const p2 = document.getElementById('signupPassword2').value;
-  const errEl = document.getElementById('loginError');
-  errEl.textContent = '';
-  if (!/^09\d{9}$/.test(phone)) { errEl.textContent = 'شماره باید با 09 شروع و ۱۱ رقم باشد'; return; }
-  if (p1.length < 6) { errEl.textContent = 'رمز باید حداقل ۶ کاراکتر باشد'; return; }
-  if (p1 !== p2) { errEl.textContent = 'رمزها یکسان نیستند'; return; }
-  const btn = document.getElementById('teacherSignupBtn');
-  const orig = btn.innerHTML;
-  btn.disabled = true; btn.innerHTML = '...';
-  try {
-    const email = phoneToEmail(phone);
-    const { data, error } = await db.auth.signUp({ email, password: p1 });
-    if (error) { errEl.textContent = error.message; return; }
-    if (!data.session) {
-      errEl.textContent = 'ثبت‌نام انجام شد ولی نیاز به تایید ایمیل است. لطفاً در Supabase، "Confirm email" را غیرفعال کنید.';
-      return;
-    }
-    // Update settings
-    await db.from('settings').upsert({ id: 1, teacher_phone: phone });
-    settings.teacher_phone = phone;
-    await enterTeacherPanel();
-  } catch (e) { errEl.textContent = e.message; }
-  finally { btn.disabled = false; btn.innerHTML = orig; }
-}
+
 
 async function teacherLogin() {
-  const phone = normalizeDigits(document.getElementById('loginPhone').value.trim().replace(/[\s-]/g,''));
+  const email = document.getElementById('loginEmail').value.trim();
   const pass = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   errEl.textContent = '';
-  if (!phone || !pass) { errEl.textContent = 'شماره و رمز را وارد کنید'; return; }
+  if (!email || !pass) { errEl.textContent = 'ایمیل و رمز را وارد کنید'; return; }
   const btn = document.getElementById('teacherLoginBtn');
   const orig = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = '...';
   try {
-    const { error } = await db.auth.signInWithPassword({ email: phoneToEmail(phone), password: pass });
-    if (error) { errEl.textContent = 'شماره یا رمز اشتباه است'; return; }
+    const { error } = await db.auth.signInWithPassword({ email, password: pass });
+    if (error) { errEl.textContent = 'ایمیل یا رمز اشتباه است'; return; }
     await enterTeacherPanel();
   } catch (e) { errEl.textContent = e.message; }
   finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -731,9 +696,13 @@ async function studentLogin() {
     if (authErr) { errEl.textContent = authErr.message; return; }
     const { data: studentId, error: rpcErr } = await db.rpc('bind_student_auth', { p_national_id: nid, p_password: pass });
     if (rpcErr || !studentId) { await db.auth.signOut(); errEl.textContent = 'کد ملی یا رمز اشتباه است'; return; }
+
+    // FIX: fetch student record first (RLS lets them read their own now)
+    const { data: st, error: stErr } = await db.from('students').select('*').eq('id', studentId).single();
+    if (stErr || !st) { await db.auth.signOut(); errEl.textContent = 'خطا در بارگذاری'; return; }
+    currentStudent = st;
+
     await fetchAllData();
-    currentStudent = students.find(s => s.id === studentId) || students[0];
-    if (!currentStudent) { await db.auth.signOut(); errEl.textContent = 'خطا در بارگذاری'; return; }
     document.getElementById('loginScreen').classList.add('hidden');
     document.getElementById('appScreen').classList.add('hidden');
     document.getElementById('studentDashboard').classList.remove('hidden');
@@ -804,19 +773,17 @@ function setupRealtime() {
   if (realtimeChannel) { try { db.removeChannel(realtimeChannel); } catch(e){} }
   realtimeChannel = db.channel('db-changes');
   const isTeacher = !currentStudent;
-
   const msgFilter = isTeacher ? undefined : { filter: `student_id=eq.${currentStudent.id}` };
 
-  realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'messages', ...(msgFilter||{}) }, async (payload) => {
+  realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'messages', ...(msgFilter||{}) }, (payload) => {
     if (payload.eventType === 'INSERT') {
-      messages.push(payload.new);
+      if (!messages.find(m => m.id === payload.new.id)) messages.push(payload.new);
     } else if (payload.eventType === 'UPDATE') {
       const idx = messages.findIndex(m => m.id === payload.new.id);
-      if (idx > -1) messages[idx] = payload.new; else messages.push(payload.new);
+      if (idx > -1) messages[idx] = payload.new;
     } else if (payload.eventType === 'DELETE') {
       messages = messages.filter(m => m.id !== payload.old.id);
     }
-    // Re-render
     if (currentStudent) {
       updateStudentChatUI();
       if (document.getElementById('studentChatModal')?.classList.contains('active')) renderStudentChatMessages();
@@ -832,16 +799,26 @@ function setupRealtime() {
       await fetchAllData();
       renderAll();
     });
-    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'attendance' }, async (payload) => {
-      if (payload.eventType === 'INSERT') attendance.push(payload.new);
-      else if (payload.eventType === 'UPDATE') { const i = attendance.findIndex(a=>a.id===payload.new.id); if(i>-1) attendance[i]=payload.new; }
-      else if (payload.eventType === 'DELETE') attendance = attendance.filter(a=>a.id!==payload.old.id);
+    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'attendance' }, (payload) => {
+      if (payload.eventType === 'INSERT') {
+        if (!attendance.find(a => a.id === payload.new.id)) attendance.push(payload.new);
+      } else if (payload.eventType === 'UPDATE') {
+        const i = attendance.findIndex(a => a.id === payload.new.id);
+        if (i > -1) attendance[i] = payload.new;
+      } else if (payload.eventType === 'DELETE') {
+        attendance = attendance.filter(a => a.id !== payload.old.id);
+      }
       renderAttendance(); renderDashboard();
     });
-    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'payments' }, async (payload) => {
-      if (payload.eventType === 'INSERT') payments.push(payload.new);
-      else if (payload.eventType === 'UPDATE') { const i = payments.findIndex(p=>p.id===payload.new.id); if(i>-1) payments[i]=payload.new; }
-      else if (payload.eventType === 'DELETE') payments = payments.filter(p=>p.id!==payload.old.id);
+    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table: 'payments' }, (payload) => {
+      if (payload.eventType === 'INSERT') {
+        if (!payments.find(p => p.id === payload.new.id)) payments.push(payload.new);
+      } else if (payload.eventType === 'UPDATE') {
+        const i = payments.findIndex(p => p.id === payload.new.id);
+        if (i > -1) payments[i] = payload.new;
+      } else if (payload.eventType === 'DELETE') {
+        payments = payments.filter(p => p.id !== payload.old.id);
+      }
       renderPayments(); renderDashboard();
     });
   }
@@ -860,9 +837,8 @@ function setClub(club) {
   renderAll();
 }
 function updateClubUI() {
-  document.querySelectorAll('.club-toggle-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('currentClub' === 'atlas' ? 'clubAtlas' : 'clubHasanabad')?.classList.add('active');
-  const btn = document.getElementById(currentClub==='atlas'?'clubAtlas':'clubHasanabad');
+  document.querySelectorAll('.club-toggle-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById(currentClub === 'atlas' ? 'clubAtlas' : 'clubHasanabad');
   if (btn) btn.classList.add('active');
 }
 function studentsInClub() { return students.filter(s=>s.club===currentClub); }
@@ -1702,29 +1678,28 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     setTimeout(async () => {
-      document.getElementById('loadingScreen').style.opacity = '0';
-      setTimeout(()=>document.getElementById('loadingScreen').style.display='none',500);
-      // Restore session
-      const { data: session } = await db.auth.getSession();
-      if (session?.session) {
-        if (session.session.user.is_anonymous) {
-          // Fetch student
-          await fetchAllData();
-          currentStudent = students[0];
-          if (currentStudent) {
-            document.getElementById('loginScreen').classList.add('hidden');
-            document.getElementById('studentDashboard').classList.remove('hidden');
-            loadStudentDashboard();
-            setupRealtime();
-          }
-        } else {
-          await enterTeacherPanel();
-        }
+  document.getElementById('loadingScreen').style.opacity = '0';
+  setTimeout(()=>document.getElementById('loadingScreen').style.display='none',500);
+  const { data: session } = await db.auth.getSession();
+  if (session?.session) {
+    if (session.session.user.is_anonymous) {
+      // FIX: find student by auth_user_id first
+      const { data: st } = await db.from('students').select('*').eq('auth_user_id', session.session.user.id).single();
+      if (st) {
+        currentStudent = st;
+        await fetchAllData();
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('studentDashboard').classList.remove('hidden');
+        loadStudentDashboard();
+        setupRealtime();
       }
-    }, 500);
+    } else {
+      await enterTeacherPanel();
+    }
+  }
+}, 500);
   } catch(e) { console.error(e); }
 });
 </script>
 </body>
 </html>
-
